@@ -1210,7 +1210,7 @@ window.JOURNAL = {
   {
    "id": "2026-11-27-fried-chicken-stick",
    "date": "2026-11-27",
-   "meal": "snack",
+   "meal": "market",
    "dish": "Fried chicken on a stick",
    "place": {
     "name": "Street stall",
@@ -1226,20 +1226,22 @@ window.JOURNAL = {
     }
    ],
    "seq": 2,
-   "scores": {
-    "main": {
-     "flavour": 9.2,
-     "presentation": 8.5,
-     "texture": 10,
-     "value": 9
-    }
-   },
    "ambiance": 5,
    "price": {
     "currency": "THB",
-    "main": 20
+    "sides": {
+     "Fried chicken on a stick": 20
+    }
    },
-   "description": "Crispy and had a chili sauce with picked peppers you could put on it and they made it magic",
+   "course": "snack",
+   "items": [
+    {
+     "name": "Fried chicken on a stick",
+     "rating": 9.3,
+     "note": "Crispy and had a chili sauce with picked peppers you could put on it and they made it magic",
+     "photo": "photos/2026-11-27-fried-chicken-stick.jpg"
+    }
+   ],
    "rating": 9.3
   },
   {
@@ -1446,7 +1448,7 @@ window.JOURNAL = {
   {
    "id": "2026-11-27-chicken-skewers",
    "date": "2026-11-27",
-   "meal": "snack",
+   "meal": "market",
    "dish": "Chicken skewers with chili sauce",
    "place": {
     "name": "Street stall",
@@ -1455,8 +1457,10 @@ window.JOURNAL = {
    "region": "chiang-mai",
    "price": {
     "currency": "THB",
-    "main": 50,
-    "note": "5 skewers at ฿10 each"
+    "note": "5 skewers at ฿10 each",
+    "sides": {
+     "Chicken skewers with chili sauce": 50
+    }
    },
    "photos": [
     {
@@ -1467,15 +1471,15 @@ window.JOURNAL = {
     }
    ],
    "seq": 7,
-   "scores": {
-    "main": {
-     "flavour": 8.3,
-     "presentation": 9,
-     "texture": 9.6,
-     "value": 10
-    }
-   },
    "ambiance": 2,
+   "course": "snack",
+   "items": [
+    {
+     "name": "Chicken skewers with chili sauce",
+     "rating": 9.0,
+     "photo": "photos/2026-11-27-chicken-skewers.jpg"
+    }
+   ],
    "rating": 9.0
   },
   {
