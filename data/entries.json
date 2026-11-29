@@ -742,7 +742,9 @@
         "h": 1200,
         "alt": "Mango slices beside blue and green coloured sticky rice topped with crispy mung beans"
       }
-    ]
+    ],
+    "spread": true,
+    "course": "lunch"
   },
   {
     "id": "2026-11-26-shinkanzen-sushi",
@@ -814,7 +816,9 @@
         "h": 1600,
         "alt": "Black bowl of miso soup with seaweed and tofu"
       }
-    ]
+    ],
+    "spread": true,
+    "course": "dinner"
   },
   {
     "id": "2026-11-27-7-eleven-haul",
@@ -1004,7 +1008,8 @@
     ],
     "seq": 4,
     "course": "lunch",
-    "ambiance": 5
+    "ambiance": 5,
+    "spread": true
   },
   {
     "id": "2026-11-27-lalitta-coconut-cake",

@@ -50,6 +50,16 @@ def avg_score(vals):
     return math.floor(sum(vals) * 10 / len(vals) + 0.5) / 10
 
 
+def items_score(e, vals):
+    # Item-list entries — must match itemsScore() in site/index.html.
+    # Sit-down spread (spread: true): plain average. Street food: average of the best half (rounded up),
+    # so a cheap miss that got tossed doesn't sink the outing.
+    if e.get("spread"):
+        return avg_score(vals)
+    best = sorted(vals, reverse=True)[: math.ceil(len(vals) / 2)]
+    return avg_score(best)
+
+
 def fail(msg):
     sys.exit(f"build: {msg}")
 
@@ -84,6 +94,8 @@ def main():
         c = e.get("course")
         if c is not None and (e.get("meal") != "market" or c not in MEALS - {"market", "drink"}):
             fail(f"{eid}: course (the meal label for a market-style entry) must be breakfast|lunch|dinner|snack|dessert, on meal: market only")
+        if "spread" in e and (e.get("meal") != "market" or e["spread"] is not True):
+            fail(f"{eid}: spread: true marks a sit-down meal of several dishes, on meal: market only")
         if "seq" in e and not isinstance(e["seq"], int):
             fail(f"{eid}: seq (order within the day) must be an integer")
         if e.get("meal") == "market":
@@ -108,7 +120,7 @@ def main():
                     fail(f"{eid}: market item '{it['name']}' rating must be 1–10")
             rs = [it["rating"] for it in items if isinstance(it.get("rating"), (int, float))]
             if rs:
-                e["rating"] = avg_score(rs)
+                e["rating"] = items_score(e, rs)
         elif "items" in e:
             fail(f"{eid}: items are for markets only (meal: market)")
         if "main" in sc:

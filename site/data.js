@@ -890,7 +890,7 @@ window.JOURNAL = {
      "Thai tea": 40
     }
    },
-   "rating": 5.4
+   "rating": 7.4
   },
   {
    "id": "2026-11-25-thai-tea",
@@ -1042,6 +1042,8 @@ window.JOURNAL = {
      "alt": "Mango slices beside blue and green coloured sticky rice topped with crispy mung beans"
     }
    ],
+   "spread": true,
+   "course": "lunch",
    "rating": 8.3
   },
   {
@@ -1115,6 +1117,8 @@ window.JOURNAL = {
      "alt": "Black bowl of miso soup with seaweed and tofu"
     }
    ],
+   "spread": true,
+   "course": "dinner",
    "rating": 7.6
   },
   {
@@ -1205,7 +1209,7 @@ window.JOURNAL = {
      "Sweet pork croissant sandwich": 30
     }
    },
-   "rating": 7.4
+   "rating": 7.6
   },
   {
    "id": "2026-11-27-fried-chicken-stick",
@@ -1284,7 +1288,7 @@ window.JOURNAL = {
      "Mango smoothie": 80
     }
    },
-   "rating": 4.2
+   "rating": 5.6
   },
   {
    "id": "2026-11-27-lunch-buffet",
@@ -1338,6 +1342,7 @@ window.JOURNAL = {
    "seq": 4,
    "course": "lunch",
    "ambiance": 5,
+   "spread": true,
    "rating": 7.7
   },
   {
@@ -1443,7 +1448,7 @@ window.JOURNAL = {
      "Taro bun": 15
     }
    },
-   "rating": 8.6
+   "rating": 9.2
   },
   {
    "id": "2026-11-27-chicken-skewers",
