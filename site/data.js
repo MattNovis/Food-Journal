@@ -1769,6 +1769,141 @@ window.JOURNAL = {
      "alt": "Bowl of vegan khao soi with egg noodles, crispy noodle nest and curry broth"
     }
    ]
+  },
+  {
+   "id": "2026-11-29-7-eleven-breakfast",
+   "date": "2026-11-29",
+   "meal": "market",
+   "course": "breakfast",
+   "seq": 1,
+   "dish": "7-Eleven breakfast + birding snacks",
+   "description": "Another 7-Eleven breakfast run, then our birding guide Joe brought coconut pancakes.",
+   "place": {
+    "name": "7-Eleven",
+    "area": "Doi Inthanon"
+   },
+   "region": "doi-inthanon",
+   "items": [
+    {
+     "name": "Thai Red Bull",
+     "tags": [
+      "drink"
+     ]
+    },
+    {
+     "name": "Thai cream bun"
+    },
+    {
+     "name": "Coconut pancakes",
+     "note": "Soft creamy coconut top with a jelly, mochi-like bottom. From Joe, our birding guide."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-khao-soi-chicken",
+   "date": "2026-11-29",
+   "meal": "lunch",
+   "seq": 2,
+   "dish": "Khao soi with chicken drumstick",
+   "place": {
+    "name": "Mae Khan Noodle Shop & Niw Niw Khao Soi",
+    "area": "Route 108, Doi Inthanon",
+    "mapsUrl": "https://maps.google.com/?q=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B9%8B%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%95%E0%B8%B5%E0%B9%8B%E0%B8%A2%E0%B8%A7%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%B2%E0%B8%99%26%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B8%AA%E0%B9%8C%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2"
+   },
+   "region": "doi-inthanon",
+   "sides": {
+    "items": [
+     {
+      "name": "Thai tea",
+      "tags": [
+       "drink"
+      ]
+     }
+    ]
+   },
+   "price": {
+    "currency": "THB",
+    "note": "Included in the birding tour"
+   },
+   "photos": [
+    {
+     "src": "photos/2026-11-29-khao-soi-chicken.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Khao soi with egg noodles, crispy noodles and a chicken drumstick in a pink bowl, pickled mustard greens, shallots and lime on the side"
+    },
+    {
+     "src": "photos/2026-11-29-thai-tea.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Nearly finished iced Thai tea held up over a blue tablecloth"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-korean-bbq",
+   "date": "2026-11-29",
+   "meal": "dinner",
+   "seq": 3,
+   "dish": "All-you-can-eat Korean BBQ",
+   "place": {
+    "name": "Korean BBQ buffet",
+    "area": "Chiang Mai"
+   },
+   "region": "chiang-mai",
+   "price": {
+    "currency": "THB",
+    "main": 256
+   },
+   "photos": [
+    {
+     "src": "photos/2026-11-29-korean-bbq-full-grill.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Tabletop grill loaded with pork belly, sliced pork, marinated beef, a river prawn, chives and fish balls"
+    },
+    {
+     "src": "photos/2026-11-29-korean-bbq-grill.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Turning marinated beef on the grill next to pork belly and a river prawn"
+    },
+    {
+     "src": "photos/2026-11-29-korean-bbq-plate.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Plate of raw marinated beef and pork slices ready for the grill"
+    },
+    {
+     "src": "photos/2026-11-29-korean-bbq-cooked.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Grill late in the meal with charred beef, prawns, enoki and a skewer"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-29-suntory-lychee-tea",
+   "date": "2026-11-29",
+   "meal": "drink",
+   "seq": 4,
+   "dish": "Suntory lychee tea",
+   "place": {
+    "name": "Bottled",
+    "area": "Chiang Mai"
+   },
+   "region": "chiang-mai",
+   "tags": [
+    "drink"
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-11-29-suntory-lychee-tea.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Bottle of Suntory Tea+ lychee tea held in a car"
+    }
+   ]
   }
  ]
 };
