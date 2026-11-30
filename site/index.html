@@ -472,6 +472,7 @@
     if (typeof e.sides?.rating === "number") parts.push([e.sides.rating, 1]);
     else (e.sides?.items || []).forEach(it => { if (typeof it === "object" && typeof it.rating === "number") parts.push([it.rating, 1]); });
     if (typeof e.dessert?.rating === "number") parts.push([e.dessert.rating, 1]);
+    (e.drinks || []).forEach(d => { if (typeof d.rating === "number") parts.push([d.rating, 1]); });
     return parts;
   }
   function spotScore(e) {
@@ -559,6 +560,11 @@
     const items = (sd.items || []).map(sideName).join(", ");
     return `<p class="sides">Sides ${score}${score && items ? " · " : ""}${esc(items)}</p>`;
   };
+  // Drinks with a meal: their own list, each scored on its own (never lumped in with the sides).
+  const drinksLine = e => {
+    const ds = e.drinks || []; if (!ds.length) return "";
+    return `<p class="sides">${ds.length === 1 ? "Drink" : "Drinks"} · ${ds.map(d => `${esc(d.name)}${typeof d.rating === "number" ? ` <b>${fmtScore(d.rating)}</b>` : ""}`).join(" · ")}</p>`;
+  };
   const marketLine = e => {
     if (!isMarket(e)) return "";
     const top = byScore(e), n = (e.items || []).length;
@@ -611,6 +617,7 @@
       ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ""}
       ${marketLine(e)}
       ${sidesLine(e)}
+      ${drinksLine(e)}
       ${dessertLine(e)}
       ${canScore && !hasScore(e) ? `<span class="todo">Needs ${isDrink(e) ? "a score" : "scores"}</span>` : ""}
       <div class="foot">${priceHtml(e)}<span>${esc(mealLabel(e) ? mealLabel(e)[0].toUpperCase() + mealLabel(e).slice(1) : "")}${typeof e.ambiance === "number" ? ` · Ambiance ${fmtScore(e.ambiance)}/10` : ""}</span></div>
@@ -781,6 +788,8 @@
         if (!isDrink(e) && tagged(e, "drink") && typeof e.rating === "number") rows.push({ e, title: e.dish, sub: where(e), score: e.rating });
         [...ratedItems(e), ...sideObjs(e).filter(it => typeof it.rating === "number")].filter(it => tagged(it, "drink"))
           .forEach(it => rows.push({ e, title: it.name, sub: `At ${esc(e.dish)} · ${where(e)}`, score: it.rating, photo: it.photo }));
+        (e.drinks || []).filter(d => typeof d.rating === "number")
+          .forEach(d => rows.push({ e, title: d.name, sub: `With the ${esc(e.dish.toLowerCase())} · ${where(e)}`, score: d.rating, photo: d.photo }));
       });
       const un = drinks.filter(e => typeof e.rating !== "number");
       if (un.length) rest = `Not scored yet: ${un.map(e => esc(e.dish)).join(", ")}.`;
@@ -851,6 +860,7 @@
       e.sides ? ["Sides", (typeof e.sides.rating === "number" ? `<strong>${fmtScore(e.sides.rating)}/10</strong>` : "") +
         ((e.sides.items || []).length ? `${typeof e.sides.rating === "number" ? " · " : ""}${esc(e.sides.items.map(sideName).join(", "))}` : "") +
         (e.sides.note ? `<br>${esc(e.sides.note)}` : "") + sidesDetail(e.sides)] : null,
+      (e.drinks || []).length ? [e.drinks.length === 1 ? "Drink" : "Drinks", esc(e.drinks.map(d => d.name).join(", ")) + sidesDetail({ items: e.drinks })] : null,
       e.dessert ? ["Dessert", (typeof e.dessert.rating === "number" ? `<strong>${fmtScore(e.dessert.rating)}/10</strong>` : "") +
         (dessertItems(e).length ? `${typeof e.dessert.rating === "number" ? " · " : ""}${esc(dessertItems(e).join(", "))}` : "") +
         (e.dessert.note ? `<br>${esc(e.dessert.note)}` : "")] : null,
@@ -912,7 +922,7 @@
 
   /* ---------- Live scores (artifact db) ----------
      Scores entered on the page live in db collection "scores", one doc per entry id:
-     { main: {flavour, texture, value, presentation}, description, sidesRating, sideItems: {name: n}, ambiance }
+     { main: {flavour, texture, value, presentation}, description, sidesRating, sideItems: {name: n}, drinkItems: {name: n}, ambiance }
      or, for markets, { marketItems: [{name, rating?, note?}], ambiance, price }.
      They override the repo data; Claude folds them back into data/entries.json. */
   let db = null, canScore = false, dbScores = {};
@@ -941,6 +951,10 @@
         if (!isScore(r)) return it;
         return typeof it === "string" ? { name: it, rating: r } : { ...it, rating: r };
       });
+    }
+    if ((x.drinks || []).length) {
+      const byName = { ...(sc.sideItems || {}), ...(sc.drinkItems || {}) };
+      x.drinks = x.drinks.map(d => isScore(byName[d.name]) ? { ...d, rating: byName[d.name] } : d);
     }
     const dn = typeof sc.dessertName === "string" ? sc.dessertName.trim() : "";
     if (dn && !(x.dessert?.items || []).length) x.dessert = { ...(x.dessert || {}), items: [dn] };
@@ -983,7 +997,8 @@
       COMMENT_STEP,
     ];
     if (e.sides) st.push({ key: "sidesRating", title: "Sides", q: "One score for everything else on the table.", optional: true });
-    if ((e.sides?.items || []).length) st.push({ key: "sideItems", title: "Standout sides", q: "Score any side worth calling out. Skip the rest.", optional: true, multi: true });
+    if ((e.sides?.items || []).length) st.push({ key: "sideItems", title: "Standout sides", q: "Score any side worth calling out. Skip the rest.", optional: true, multi: true, list: e.sides.items.map(sideName) });
+    if ((e.drinks || []).length) st.push({ key: "drinkItems", title: e.drinks.length === 1 ? "Drink" : "Drinks", q: "A score from 1 to 10 for each drink. They show up under Best to worst → Drinks.", optional: true, multi: true, list: e.drinks.map(d => d.name) });
     st.push({ key: "dessertRating", title: "Dessert", q: "Optional. One score for dessert, if there was one.", optional: true, kind: "dessert" });
     st.push({ key: "ambiance", title: "Ambiance", q: "The setting. Shown separately; it never counts toward the food score.", optional: true });
     st.push({ key: "price", title: "Prices", q: "Optional. What did each item cost? Leave any blank.", optional: true, kind: "price" });
@@ -1003,6 +1018,7 @@
         items: (e.items || []).map(it => ({ name: it.name, rating: it.rating, note: it.note || "", price: e.price?.sides?.[it.name] })),
         sidesRating: prev.sidesRating ?? (e.scores?.main && isScore(e.sides?.rating) ? e.sides.rating : undefined),
         sideItems: { ...sideItems, ...(prev.sideItems || {}) },
+        drinkItems: { ...Object.fromEntries((e.drinks || []).filter(d => isScore(d.rating)).map(d => [d.name, d.rating])), ...(prev.drinkItems || {}) },
         dessertRating: prev.dessertRating ?? e.dessert?.rating,
         dessertName: (e.dessert?.items || []).length ? undefined : (prev.dessertName || ""),
         ambiance: prev.ambiance ?? e.ambiance,
@@ -1054,7 +1070,7 @@
       const priceForm = `<div class="price-form">
           <label class="prow"><span>Currency</span><select data-pcur>${Object.keys(FX).map(c => `<option value="${c}" ${c === pv.currency ? "selected" : ""}>${c} (${SYM[c] || c})</option>`).join("")}</select></label>
           ${isMarket(e) ? "" : `<label class="prow"><span>${esc(e.dish)}</span><input type="text" inputmode="decimal" data-pfor="" value="${amt(pv.main)}" placeholder="–" aria-label="${esc(e.dish)} price"></label>`}
-          ${(isMarket(e) ? v.items.filter(it => it.name.trim()).map(it => it.name.trim()) : [...(e.sides?.items || []), ...(e.dessert?.items || [])]).map(it => { const n = sideName(it); return `<label class="prow"><span>${esc(n)}</span><input type="text" inputmode="decimal" data-pfor="${esc(n)}" value="${amt(pv.sides[n])}" placeholder="–" aria-label="${esc(n)} price"></label>`; }).join("")}
+          ${(isMarket(e) ? v.items.filter(it => it.name.trim()).map(it => it.name.trim()) : [...(e.sides?.items || []), ...(e.drinks || []), ...(e.dessert?.items || [])]).map(it => { const n = sideName(it); return `<label class="prow"><span>${esc(n)}</span><input type="text" inputmode="decimal" data-pfor="${esc(n)}" value="${amt(pv.sides[n])}" placeholder="–" aria-label="${esc(n)} price"></label>`; }).join("")}
           <p class="wiz-q" data-ptotal></p>
         </div>`;
       const dessertField = (dessertItems(e).length ? `<p class="wiz-q"><strong>${esc(dessertItems(e).join(", "))}</strong></p>`
@@ -1071,7 +1087,7 @@
         <form class="mk-add" data-iadd><input type="text" class="mk-in" name="n" placeholder="Add an item" aria-label="New item name"><button type="submit" class="ghost">Add</button></form>`;
       const commentField = `<textarea class="mk-in mk-note wiz-comment" rows="3" data-comment placeholder="e.g. Crispy edges, a bit too salty" aria-label="Comments on ${esc(e.dish)}">${esc(v.description || "")}</textarea>`;
       const field = s.kind === "comment" ? commentField : s.kind === "market" ? marketForm : s.kind === "price" ? priceForm : s.kind === "dessert" ? dessertField : s.multi
-        ? `<ul class="multi">${e.sides.items.map(it => { const n = sideName(it); return `<li><div class="multi-head"><span>${esc(n)}</span><button type="button" class="clear" data-clear="${esc(n)}" ${isScore(v.sideItems[n]) ? "" : "hidden"}>Clear</button></div>${scaleRow(n, v.sideItems[n], true)}</li>`; }).join("")}</ul>`
+        ? `<ul class="multi">${s.list.map(n => `<li><div class="multi-head"><span>${esc(n)}</span><button type="button" class="clear" data-clear="${esc(n)}" ${isScore(v[s.key][n]) ? "" : "hidden"}>Clear</button></div>${scaleRow(n, v[s.key][n], true)}</li>`).join("")}</ul>`
         : scaleRow(s.key, v[s.key]);
       const ready = s.multi || s.optional || isScore(v[s.key]);
       wiz.pricing = s.kind === "price";
@@ -1085,7 +1101,7 @@
         ${ok ? `<div>${ratingHtml(market ? itemsScore(e, mRated.map(it => it.rating)) : drink ? v.overall : weighted(v))} <span class="wiz-q">${market ? itemsScoreNote(e, mRated.length) : drink ? "overall" : "main dish"}</span></div>` : `<p class="wiz-q">${market ? "Score at least one item." : drink ? "An overall score is needed." : "Flavour, value, texture and presentation are all needed."}</p>`}
         <dl class="facts">${market ? mRated.map(it => `<dt>${esc(it.name)}</dt><dd>${it.rating.toFixed(1)}</dd>`).join("") : drink ? "" : Object.keys(RUBRIC).map(k => `<dt>${k[0].toUpperCase() + k.slice(1)} <small>${pct(k)}</small></dt><dd>${isScore(v[k]) ? v[k].toFixed(1) : "–"}</dd>`).join("")}
         ${isScore(v.sidesRating) ? `<dt>Sides</dt><dd>${v.sidesRating.toFixed(1)}</dd>` : ""}
-        ${Object.entries(v.sideItems).filter(([, r]) => isScore(r)).map(([n, r]) => `<dt>${esc(n)}</dt><dd>${r.toFixed(1)}</dd>`).join("")}
+        ${[...Object.entries(v.sideItems), ...Object.entries(v.drinkItems)].filter(([, r]) => isScore(r)).map(([n, r]) => `<dt>${esc(n)}</dt><dd>${r.toFixed(1)}</dd>`).join("")}
         ${isScore(v.dessertRating) ? `<dt>Dessert${dessertItems(e).length || v.dessertName ? ` <small>${esc(dessertItems(e).join(", ") || v.dessertName)}</small>` : ""}</dt><dd>${v.dessertRating.toFixed(1)}</dd>` : ""}
         ${!market && (v.description || "").trim() ? `<dt>Comments</dt><dd class="wiz-cmt">${esc(v.description.trim())}</dd>` : ""}
         ${isScore(v.ambiance) ? `<dt>Ambiance</dt><dd>${v.ambiance.toFixed(1)} <small>(not in the food score)</small></dd>` : ""}
@@ -1120,6 +1136,8 @@
     if (isScore(v.sidesRating)) doc.sidesRating = v.sidesRating;
     const items = Object.fromEntries(Object.entries(v.sideItems).filter(([, r]) => isScore(r)));
     if (Object.keys(items).length) doc.sideItems = items;
+    const drinkItems = Object.fromEntries(Object.entries(v.drinkItems).filter(([, r]) => isScore(r)));
+    if (Object.keys(drinkItems).length) doc.drinkItems = drinkItems;
     if (isScore(v.dessertRating)) doc.dessertRating = v.dessertRating;
     if (v.dessertName && v.dessertName.trim()) doc.dessertName = v.dessertName.trim();
     if (isScore(v.ambiance)) doc.ambiance = v.ambiance;
@@ -1141,7 +1159,7 @@
     if (rm) { wiz.v.items.splice(+rm.dataset.iremove, 1); drawWizard(); return; }
     const c = ev.target.closest("[data-clear]");
     if (c) {
-      const f = c.dataset.clear; delete wiz.v.sideItems[f];
+      const f = c.dataset.clear; delete wiz.v[wiz.st[wiz.i].key][f];
       const box = [...dlg.querySelectorAll(".scale")].find(x => x.dataset.for === f);
       box.classList.add("unset"); box.querySelector('input[type="number"]').value = ""; box.querySelector('input[type="range"]').value = 5.5; c.hidden = true;
       return;
@@ -1156,7 +1174,7 @@
   function setScale(box, val, from) {
     const f = box.dataset.for, s = wiz.st[wiz.i];
     if (s.kind === "market") wiz.v.items[+f.slice(2)].rating = val;
-    else if (s.multi) wiz.v.sideItems[f] = val; else wiz.v[s.key] = val;
+    else if (s.multi) wiz.v[s.key][f] = val; else wiz.v[s.key] = val;
     box.classList.remove("unset");
     if (from !== "range") box.querySelector('input[type="range"]').value = val;
     if (from !== "number") box.querySelector('input[type="number"]').value = val.toFixed(1);

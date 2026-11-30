@@ -44,16 +44,15 @@
           "name": "Fruit",
           "rating": 7.7
         },
-        {
-          "name": "Hot tea",
-          "tags": [
-            "drink"
-          ]
-        },
         "Rest of the tray"
       ],
       "note": "Tasty fruit. Walked around with a hot tea, which was a delight. The rest was classic airline food."
     },
+    "drinks": [
+      {
+        "name": "Hot tea"
+      }
+    ],
     "scores": {
       "main": {
         "flavour": 8.7,
@@ -117,16 +116,15 @@
       "items": [
         "Hot and sour soup",
         "Smashed cucumbers",
-        "Hot cabbage",
-        {
-          "name": "Milk tea",
-          "tags": [
-            "drink"
-          ]
-        }
+        "Hot cabbage"
       ],
       "note": "Good but nothing special. The soup was good and tasted like pepper, the cucumbers were a good fresh addition, and the hot cabbage was mid."
     },
+    "drinks": [
+      {
+        "name": "Milk tea"
+      }
+    ],
     "scores": {
       "main": {
         "flavour": 9,
@@ -615,6 +613,11 @@
     "date": "2026-11-26",
     "meal": "breakfast",
     "dish": "Coconut cake",
+    "drinks": [
+      {
+        "name": "Iced vanilla latte"
+      }
+    ],
     "description": "Large strips of coconut flesh. Tasty, but the dough was pretty crumbly and dry.",
     "place": {
       "name": "Breakfast cafe",
@@ -626,16 +629,6 @@
       "sides": {
         "Iced vanilla latte": 95
       }
-    },
-    "sides": {
-      "items": [
-        {
-          "name": "Iced vanilla latte",
-          "tags": [
-            "drink"
-          ]
-        }
-      ]
     },
     "region": "chiang-mai",
     "photos": [
@@ -1049,22 +1042,17 @@
     "date": "2026-11-27",
     "meal": "snack",
     "dish": "Coconut cream cake",
+    "drinks": [
+      {
+        "name": "Orange juice Americano",
+        "rating": 9.1
+      }
+    ],
     "place": {
       "name": "Lalitta Cafe",
       "area": "Chiang Rai"
     },
     "region": "chiang-rai",
-    "sides": {
-      "items": [
-        {
-          "name": "Orange juice Americano",
-          "rating": 9.1,
-          "tags": [
-            "drink"
-          ]
-        }
-      ]
-    },
     "photos": [
       {
         "src": "photos/2026-11-27-coconut-cream-cake.jpg",
@@ -1327,22 +1315,17 @@
     "meal": "breakfast",
     "seq": 3,
     "dish": "Pork pad kra pao",
+    "drinks": [
+      {
+        "name": "Lemon honey Americano"
+      }
+    ],
     "place": {
       "name": "Little street restaurant",
       "area": "Chiang Mai"
     },
     "region": "chiang-mai",
     "group": "2026-11-28-brunch",
-    "sides": {
-      "items": [
-        {
-          "name": "Lemon honey Americano",
-          "tags": [
-            "drink"
-          ]
-        }
-      ]
-    },
     "photos": [
       {
         "src": "photos/2026-11-28-green-curry-pad-kra-pao.jpg",
@@ -1488,22 +1471,17 @@
     "meal": "lunch",
     "seq": 2,
     "dish": "Khao soi with chicken drumstick",
+    "drinks": [
+      {
+        "name": "Thai tea"
+      }
+    ],
     "place": {
       "name": "Mae Khan Noodle Shop & Niw Niw Khao Soi",
       "area": "Route 108, Doi Inthanon",
       "mapsUrl": "https://maps.google.com/?q=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B9%8B%E0%B8%A7%E0%B8%A2%E0%B9%80%E0%B8%95%E0%B8%B5%E0%B9%8B%E0%B8%A2%E0%B8%A7%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%82%E0%B8%B2%E0%B8%99%26%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B8%99%E0%B8%B4%E0%B8%A7%E0%B8%AA%E0%B9%8C%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%8B%E0%B8%AD%E0%B8%A2"
     },
     "region": "doi-inthanon",
-    "sides": {
-      "items": [
-        {
-          "name": "Thai tea",
-          "tags": [
-            "drink"
-          ]
-        }
-      ]
-    },
     "price": {
       "currency": "THB",
       "note": "Included in the birding tour"

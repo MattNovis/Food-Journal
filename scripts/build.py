@@ -75,6 +75,7 @@ def meal_parts(e):
     dz = (e.get("dessert") or {}).get("rating")
     if isinstance(dz, (int, float)):
         parts.append((dz, 1))
+    parts += [(d["rating"], 1) for d in e.get("drinks", []) if isinstance(d.get("rating"), (int, float))]
     return parts
 
 
@@ -193,6 +194,19 @@ def main():
             fail(f"{eid}: course (the meal label for a market-style entry) must be breakfast|lunch|dinner|snack|dessert, on meal: market only")
         if "spread" in e and (e.get("meal") != "market" or e["spread"] is not True):
             fail(f"{eid}: spread: true marks a sit-down meal of several dishes, on meal: market only")
+        if "drinks" in e:
+            # Drinks with a meal: their own list, each scored on its own. Never put a drink in sides.
+            ds = e["drinks"]
+            if e.get("meal") in ("market", "drink") or not isinstance(ds, list) or not ds:
+                fail(f"{eid}: drinks: [{{name, rating?, note?}}] goes on a meal entry (market items and lone drinks use their own fields)")
+            for d in ds:
+                if not isinstance(d, dict) or not d.get("name"):
+                    fail(f"{eid}: each drink is an object with a name")
+                if "rating" in d and (not isinstance(d["rating"], (int, float)) or not 1 <= d["rating"] <= 10):
+                    fail(f"{eid}: drink {d['name']} rating must be 1–10")
+        for it in (e.get("sides") or {}).get("items", []):
+            if isinstance(it, dict) and "drink" in (it.get("tags") or []):
+                fail(f"{eid}: {it['name']} is a drink: put it in drinks, not sides")
         TAGS = {"dessert", "drink", "side"}
         bad = lambda x: isinstance(x, dict) and "tags" in x and (not isinstance(x["tags"], list) or not set(x["tags"]) <= TAGS)
         if bad(e) or any(bad(it) for it in e.get("items", [])) or any(bad(it) for it in (e.get("sides") or {}).get("items", [])):
