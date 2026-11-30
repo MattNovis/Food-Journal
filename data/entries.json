@@ -1228,5 +1228,187 @@
       }
     },
     "ambiance": 8
+  },
+  {
+    "id": "2026-11-28-baby-pineapple",
+    "date": "2026-11-28",
+    "meal": "market",
+    "course": "snack",
+    "seq": 1,
+    "dish": "Baby pineapple",
+    "place": {
+      "name": "Blue Temple fruit stall",
+      "area": "Chiang Rai (bought the day before)"
+    },
+    "region": "chiang-mai",
+    "items": [
+      {
+        "name": "Baby pineapple",
+        "photo": "photos/2026-11-28-baby-pineapple.jpg"
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "sides": {
+        "Baby pineapple": 100
+      },
+      "note": "13 for ฿100"
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-28-baby-pineapple.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Small peeled baby pineapple held up on a balcony over a Chiang Mai street"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28-7-eleven-butter-cake",
+    "date": "2026-11-28",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Butter cake",
+    "place": {
+      "name": "7-Eleven",
+      "area": "Chiang Mai"
+    },
+    "region": "chiang-mai",
+    "items": [
+      {
+        "name": "Butter cake",
+        "photo": "photos/2026-11-28-butter-cake.jpg",
+        "tags": [
+          "dessert"
+        ]
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "sides": {
+        "Butter cake": 20
+      }
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-28-butter-cake.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bitten slice of packaged butter cake held over a sidewalk"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28-green-curry-pad-kra-pao",
+    "date": "2026-11-28",
+    "meal": "breakfast",
+    "seq": 3,
+    "dish": "Green curry and pork pad kra pao",
+    "description": "Brunch.",
+    "place": {
+      "name": "Little street restaurant",
+      "area": "Chiang Mai"
+    },
+    "region": "chiang-mai",
+    "sides": {
+      "items": [
+        {
+          "name": "Lemon honey Americano",
+          "tags": [
+            "drink"
+          ]
+        }
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-28-green-curry-pad-kra-pao.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Plate of rice with stir-fried holy basil pork and a bowl of green chicken curry, two cups of clear soup beside it"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28-pluto-cafe",
+    "date": "2026-11-28",
+    "meal": "lunch",
+    "seq": 4,
+    "dish": "Truffle pasta",
+    "place": {
+      "name": "Pluto Cafe",
+      "area": "Chiang Mai"
+    },
+    "region": "chiang-mai",
+    "sides": {
+      "items": [
+        "Potato basket (fries, potato, sweet potato, taro)",
+        {
+          "name": "Lemon yuzu black tea",
+          "tags": [
+            "drink"
+          ]
+        }
+      ]
+    },
+    "dessert": {
+      "items": [
+        "Burnt matcha cheesecake",
+        "Tiramisu"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-28-truffle-pasta.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Creamy truffle spaghetti with truffle shavings and a crisp parmesan tuile in a black bowl"
+      },
+      {
+        "src": "photos/2026-11-28-potato-basket.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Potato, sweet potato and taro wedges with three dipping sauces on a gold tray"
+      },
+      {
+        "src": "photos/2026-11-28-lemon-yuzu-black-tea.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Iced black tea with an orange slice in a Pluto cup"
+      },
+      {
+        "src": "photos/2026-11-28-burnt-matcha-cheesecake.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Slice of burnt matcha cheesecake on a steel plate"
+      },
+      {
+        "src": "photos/2026-11-28-tiramisu.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Tiramisu dusted with cocoa in a metal coupe"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-28-vegan-khao-soi",
+    "date": "2026-11-28",
+    "meal": "dinner",
+    "seq": 5,
+    "dish": "Vegan khao soi",
+    "place": {
+      "name": "Khao soi restaurant",
+      "area": "Chiang Mai"
+    },
+    "region": "chiang-mai",
+    "photos": [
+      {
+        "src": "photos/2026-11-28-vegan-khao-soi.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bowl of vegan khao soi with egg noodles, crispy noodle nest and curry broth"
+      }
+    ]
   }
 ]
