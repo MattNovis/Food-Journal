@@ -462,14 +462,24 @@
   //   (or each scored side), the dessert and scored drinks count once each.
   //   Spread / street outing / 7-Eleven run: the item-list score above.
   //   A lone drink or a single street snack is not a spot.
-  function spotScore(e) {
-    if (isDrink(e)) return null;
-    if (isMarket(e)) { const rs = ratedItems(e).map(it => it.rating); return rs.length && (e.spread || (e.items || []).length > 1) ? itemsScore(e, rs) : null; }
-    if (typeof e.rating !== "number") return null;
+  //   Two mains served as one meal share a "group" key: one spot, listed on the first of them, each main counting twice.
+  const groupOf = e => e.group ? entries.filter(x => x.group === e.group) : [e];
+  const isLead = e => groupOf(e)[0] === e;
+  const spotTitle = e => groupOf(e).map(x => x.dish).join(" + ");
+  function mealParts(e) {
+    if (typeof e.rating !== "number") return [];
     const parts = [[e.rating, tagged(e, "dessert") || tagged(e, "drink") ? 1 : 2]];
     if (typeof e.sides?.rating === "number") parts.push([e.sides.rating, 1]);
     else (e.sides?.items || []).forEach(it => { if (typeof it === "object" && typeof it.rating === "number") parts.push([it.rating, 1]); });
     if (typeof e.dessert?.rating === "number") parts.push([e.dessert.rating, 1]);
+    return parts;
+  }
+  function spotScore(e) {
+    if (isDrink(e)) return null;
+    if (isMarket(e)) { const rs = ratedItems(e).map(it => it.rating); return rs.length && (e.spread || (e.items || []).length > 1) ? itemsScore(e, rs) : null; }
+    if (!isLead(e)) return null;
+    const parts = groupOf(e).flatMap(mealParts);
+    if (!parts.length) return null;
     return round1(parts.reduce((t, [v, w]) => t + v * w, 0) / parts.reduce((t, [, w]) => t + w, 0));
   }
   const shown = e => typeof e.spot === "number" ? e.spot : typeof e.rating === "number" ? e.rating : null;
@@ -585,16 +595,17 @@
       <tbody>${row("Main", sc.main, e.rating)}</tbody></table>`;
   }
 
-  function card(e) {
+  function card(e, title) {
+    title = typeof title === "string" ? title : e.dish;
     const p = (e.photos || [])[0];
     const isTop = typeof e.spot === "number" && e.spot === topRating && rated.length > 1;
-    return `<button type="button" class="dish" data-region="${esc(e.region)}" data-id="${esc(e.id)}" aria-label="${esc(e.dish)}, details">
+    return `<button type="button" class="dish" data-region="${esc(e.region)}" data-id="${esc(e.id)}" aria-label="${esc(title)}, details">
       <figure class="${p ? "" : "nophoto"}">
         ${p ? `<img src="${esc(p.src)}" alt="${esc(p.alt || e.dish)}" width="${p.w || 1200}" height="${p.h || 1500}" loading="lazy" decoding="async">`
             : `<div class="noimg">${ICON.bowl}</div>`}
         ${shown(e) !== null ? `<span class="badge ${isTop ? "top" : ""}">${ratingHtml(shown(e))}</span>` : ""}
       </figure>
-      <h3>${esc(e.dish)}</h3>
+      <h3>${esc(title)}</h3>
       ${e.thaiName ? `<p class="thai" lang="th">${esc(e.thaiName)}</p>` : ""}
       <p class="where">${e.place?.name ? `<span class="place">${esc(e.place.name)}</span>` : ""}<span class="region-tag" data-region="${esc(e.region)}">${esc(e.place?.area || regionName(e.region))}</span></p>
       ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ""}
@@ -650,7 +661,7 @@
       <section><h2 class="section-title">The trip</h2><p class="lede">Six legs. Tap one to see what was eaten there.</p>${stripHtml()}</section>
       ${ydayHtml()}
       <section><h2 class="section-title">Top 3 spots</h2><p class="lede">The best places to eat so far, by spot score.</p>
-        ${top.length ? `<div class="best-row">${top.map(card).join("")}</div>` : `<p class="day-empty">No dishes scored yet.</p>`}</section>
+        ${top.length ? `<div class="best-row">${top.map(e => card(e, spotTitle(e))).join("")}</div>` : `<p class="day-empty">No dishes scored yet.</p>`}</section>
       <section><h2 class="section-title">How scoring works</h2><p class="lede">Each main dish is scored 1–10 on four questions. Its score is a weighted average:</p>${weights}
         <p class="lede">Every visit to a place gets a <strong>spot score</strong>. At a sit-down meal the main dish counts twice and the sides, dessert and drinks once each. A shared spread of dishes is a straight average. At a market, festival or 7-Eleven run each thing gets its own score: with 3 or fewer it's a straight average; with more, the best half counts 75% and the rest 25%, so the stars outweigh the duds. A lone drink or single street snack keeps its own score but isn't a spot. Ambiance is scored separately and never counts toward food.</p></section>
     </div>`;
@@ -695,7 +706,7 @@
   const openDays = new Set();
   function dayCard(d, items) {
     const i = trip.days.indexOf(d);
-    const scored = items.filter(e => shown(e) !== null);
+    const scored = items.filter(e => shown(e) !== null && isLead(e));
     const avgDay = scored.length ? avg(scored.map(shown)) : null;
     const cands = items.flatMap(e => isMarket(e)
       ? ratedItems(e).map(it => ({ e, name: it.name, rating: it.rating, src: it.photo || e.photos?.[0]?.src }))
@@ -751,7 +762,7 @@
     const notMain = x => tagged(x, "dessert") || tagged(x, "drink");
     const sideObjs = e => (e.sides?.items || []).filter(it => typeof it === "object");
     if (rank.kind === "spots") {
-      rows = pool.filter(e => typeof e.spot === "number").map(e => ({ e, title: e.dish, sub: where(e), score: e.spot }));
+      rows = pool.filter(e => typeof e.spot === "number").map(e => ({ e, title: spotTitle(e), sub: where(e), score: e.spot }));
     } else if (rank.kind === "market") {
       const mk = pool.filter(isStreet);
       mk.forEach(e => byScore(e).forEach(it => rows.push({ e, title: it.name, sub: [it.note ? esc(it.note) : "", where(e)].filter(Boolean).join(" · "), score: it.rating, photo: it.photo })));
@@ -858,7 +869,7 @@
           <span class="region-tag" data-region="${esc(e.region)}">${esc(regionName(e.region))}</span>
           <h2 id="lbTitle">${esc(e.dish)}</h2>
           ${e.thaiName ? `<p class="thai" lang="th">${esc(e.thaiName)}</p>` : ""}
-          ${shown(e) !== null ? `<div>${ratingHtml(shown(e))} <span class="score-note">${typeof e.spot === "number" ? `spot score · ${isMarket(e) ? itemsScoreNote(e, ratedItems(e).length) : `main dish ${fmtScore(e.rating)}${e.spot !== e.rating ? (tagged(e, "dessert") || tagged(e, "drink") ? ", averaged with the rest" : " counts twice, plus the rest") : ""}`}` : isDrink(e) ? "overall" : isMarket(e) ? "single snack" : "main dish"}</span></div>` : ""}
+          ${shown(e) !== null ? `<div>${ratingHtml(shown(e))} <span class="score-note">${typeof e.spot === "number" ? `spot score · ${isMarket(e) ? itemsScoreNote(e, ratedItems(e).length) : groupOf(e).length > 1 ? `shared with ${esc(groupOf(e).slice(1).map(x => x.dish).join(", "))}: each main counts twice, plus the rest` : `main dish ${fmtScore(e.rating)}${e.spot !== e.rating ? (tagged(e, "dessert") || tagged(e, "drink") ? ", averaged with the rest" : " counts twice, plus the rest") : ""}`}` : isDrink(e) ? "overall" : isMarket(e) ? "single snack" : "main dish"}</span></div>` : ""}
           ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ""}
           ${breakdown(e)}
           ${isMarket(e) ? marketList(e) : ""}

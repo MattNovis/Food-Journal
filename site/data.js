@@ -1659,17 +1659,39 @@ window.JOURNAL = {
    ]
   },
   {
-   "id": "2026-11-28-green-curry-pad-kra-pao",
+   "id": "2026-11-28-green-curry",
    "date": "2026-11-28",
    "meal": "breakfast",
    "seq": 3,
-   "dish": "Green curry and pork pad kra pao",
+   "dish": "Green curry with chicken",
    "description": "Brunch.",
    "place": {
     "name": "Little street restaurant",
     "area": "Chiang Mai"
    },
    "region": "chiang-mai",
+   "group": "2026-11-28-brunch",
+   "photos": [
+    {
+     "src": "photos/2026-11-28-green-curry-pad-kra-pao.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Plate of rice with stir-fried holy basil pork and a bowl of green chicken curry, two cups of clear soup beside it"
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28-pork-pad-kra-pao",
+   "date": "2026-11-28",
+   "meal": "breakfast",
+   "seq": 3,
+   "dish": "Pork pad kra pao",
+   "place": {
+    "name": "Little street restaurant",
+    "area": "Chiang Mai"
+   },
+   "region": "chiang-mai",
+   "group": "2026-11-28-brunch",
    "sides": {
     "items": [
      {
