@@ -130,7 +130,7 @@ Main score = Flavour 50% + Texture 20% + Value 20% + Presentation 10% (weighted 
 Always describe the weights to Matt as percentages.
 Sides = ONE overall 1–10; individual sides get their own score only when he calls them out.
 Drinks (`meal: "drink"`) are not meals: ONE overall 1–10 in `scores.overall` (no four-question rubric, db field `overall`);
-they rank under Best to worst → Drinks and stay out of Top 3 meals.
+they rank under Best to worst → Drinks; a lone drink is not a spot.
 Spot scores, categories and rankings: see "Spots and spot scores" above.
 Sides, dessert and ambiance are optional. Dessert gets one overall 1–10 (like sides, but never per item).
 In the page's score editor, Save sits bottom right between ‹ › arrows, so one value can be changed and saved from any step. If he sends a single number for the main, ask once for the four.
