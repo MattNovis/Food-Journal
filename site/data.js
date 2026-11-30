@@ -1591,6 +1591,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Baby pineapple",
+     "note": "Got 13 of these bad boys for 100 bhat our goated tour guide the day before told us that Chang rai was the spot to buy them. These sum bitches are a little slice of heaven. Crispy sweet and juicy",
+     "rating": 9.1,
      "photo": "photos/2026-11-28-baby-pineapple.jpg"
     }
    ],
@@ -1608,7 +1610,8 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Small peeled baby pineapple held up on a balcony over a Chiang Mai street"
     }
-   ]
+   ],
+   "rating": 9.1
   },
   {
    "id": "2026-11-28-7-eleven-butter-cake",
@@ -1625,6 +1628,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Butter cake",
+     "note": "It was nice but it was a fluffy plain cake",
+     "rating": 5.1,
      "photo": "photos/2026-11-28-butter-cake.jpg",
      "tags": [
       "dessert"
@@ -1644,47 +1649,39 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Bitten slice of packaged butter cake held over a sidewalk"
     }
-   ]
+   ],
+   "rating": 5.1
   },
   {
-   "id": "2026-11-28-green-curry",
+   "id": "2026-11-28-green-curry-pad-kra-pao",
    "date": "2026-11-28",
-   "meal": "breakfast",
+   "meal": "market",
+   "course": "breakfast",
+   "spread": true,
    "seq": 3,
-   "dish": "Green curry with chicken",
+   "dish": "Green curry + pork pad kra pao",
    "description": "Brunch.",
    "place": {
     "name": "Little street restaurant",
     "area": "Chiang Mai"
    },
    "region": "chiang-mai",
-   "group": "2026-11-28-brunch",
-   "photos": [
+   "items": [
     {
-     "src": "photos/2026-11-28-green-curry-pad-kra-pao.jpg",
-     "w": 1600,
-     "h": 1200,
-     "alt": "Plate of rice with stir-fried holy basil pork and a bowl of green chicken curry, two cups of clear soup beside it"
-    }
-   ]
-  },
-  {
-   "id": "2026-11-28-pork-pad-kra-pao",
-   "date": "2026-11-28",
-   "meal": "breakfast",
-   "seq": 3,
-   "dish": "Pork pad kra pao",
-   "drinks": [
+     "name": "Green curry with chicken",
+     "photo": "photos/2026-11-28-green-curry-pad-kra-pao.jpg"
+    },
     {
-     "name": "Lemon honey Americano"
+     "name": "Pork pad kra pao",
+     "photo": "photos/2026-11-28-green-curry-pad-kra-pao.jpg"
+    },
+    {
+     "name": "Lemon honey Americano",
+     "tags": [
+      "drink"
+     ]
     }
    ],
-   "place": {
-    "name": "Little street restaurant",
-    "area": "Chiang Mai"
-   },
-   "region": "chiang-mai",
-   "group": "2026-11-28-brunch",
    "photos": [
     {
      "src": "photos/2026-11-28-green-curry-pad-kra-pao.jpg",

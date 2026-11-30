@@ -79,9 +79,8 @@ def meal_parts(e):
     return parts
 
 
-def spot_score(e, entries):
+def spot_score(e):
     # Must match spotScore() in site/index.html (the page recomputes it with live db scores).
-    # Entries sharing a "group" key (two mains served as one meal) form one spot, scored on the first of them.
     if e.get("meal") == "drink":
         return None
     if e.get("meal") == "market":
@@ -89,10 +88,7 @@ def spot_score(e, entries):
         if rs and (e.get("spread") or len(e.get("items", [])) > 1):
             return items_score(e, rs)
         return None
-    group = [x for x in entries if x.get("group") == e["group"]] if e.get("group") else [e]
-    if group[0] is not e:
-        return None
-    parts = [p for x in group for p in meal_parts(x)]
+    parts = meal_parts(e)
     if not parts:
         return None
     return round1(sum(v * w for v, w in parts) / sum(w for _, w in parts))
@@ -299,7 +295,7 @@ def main():
     # seq (optional) = Matt's order within a day; then time, then meal type.
     entries.sort(key=lambda e: (e["date"], e.get("seq", 0), e.get("time") or "", order.get(e.get("course") or e.get("meal"), 9)))
     for e in entries:
-        sp = spot_score(e, entries)
+        sp = spot_score(e)
         if sp is not None:
             e["spot"] = sp
     write_share_pages(entries, trip)
