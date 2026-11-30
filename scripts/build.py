@@ -75,7 +75,7 @@ def meal_parts(e):
     dz = (e.get("dessert") or {}).get("rating")
     if isinstance(dz, (int, float)):
         parts.append((dz, 1))
-    parts += [(d["rating"], 1) for d in e.get("drinks", []) if isinstance(d.get("rating"), (int, float))]
+    parts += [(d["rating"], DRINK_WEIGHT) for d in e.get("drinks", []) if isinstance(d.get("rating"), (int, float))]
     return parts
 
 
@@ -84,7 +84,7 @@ def spot_score(e):
     if e.get("meal") == "drink":
         return None
     if e.get("meal") == "market":
-        rs = [it["rating"] for it in e.get("items", []) if isinstance(it.get("rating"), (int, float))]
+        rs = [it for it in e.get("items", []) if isinstance(it.get("rating"), (int, float))]
         if rs and (e.get("spread") or len(e.get("items", [])) > 1):
             return items_score(e, rs)
         return None
@@ -143,15 +143,25 @@ def write_share_pages(entries, trip):
                 page(f"{e['id']}--{slug(it['name'])}", t, desc, it.get("photo") or photo, f"/#dish-{e['id']}/{slug(it['name'])}")
 
 
-def items_score(e, vals):
-    # Item-list entries — must match itemsScore() in site/index.html.
-    # Spread, or 3 items or fewer: straight average. More than 3: top half (rounded up) 75%, bottom half 25%.
-    if e.get("spread") or len(vals) <= 3:
-        return avg_score(vals)
-    s = sorted(vals, reverse=True)
-    k = math.ceil(len(s) / 2)
-    x = 0.75 * sum(s[:k]) / k + 0.25 * sum(s[k:]) / (len(s) - k)
-    return math.floor(x * 10 + 0.5 + 1e-9) / 10
+DRINK_WEIGHT = 0.5  # a drink counts half as much as a food item in every spot score (agreed Nov 30)
+
+
+def wmean(pairs):
+    return sum(r * w for r, w in pairs) / sum(w for _, w in pairs)
+
+
+def items_score(e, its):
+    # Item-list entries — must match itemsScore() in site/index.html. its = the scored items.
+    # Spread, or 3 items or fewer: average. More than 3: top half (rounded up) 75%, bottom half 25%.
+    # Drinks (tagged drink) weigh half as much as food everywhere.
+    pairs = [(it["rating"], DRINK_WEIGHT if tagged(it, "drink") else 1) for it in its]
+    if e.get("spread") or len(pairs) <= 3:
+        x = wmean(pairs)
+    else:
+        s = sorted(pairs, key=lambda p: -p[0])
+        k = math.ceil(len(s) / 2)
+        x = 0.75 * wmean(s[:k]) + 0.25 * wmean(s[k:])
+    return round1(x)
 
 
 def fail(msg):
@@ -229,7 +239,7 @@ def main():
                 ir = it.get("rating")
                 if ir is not None and not (isinstance(ir, (int, float)) and 1 <= ir <= 10):
                     fail(f"{eid}: market item '{it['name']}' rating must be 1–10")
-            rs = [it["rating"] for it in items if isinstance(it.get("rating"), (int, float))]
+            rs = [it for it in items if isinstance(it.get("rating"), (int, float))]
             if rs:
                 e["rating"] = items_score(e, rs)
         elif "items" in e:

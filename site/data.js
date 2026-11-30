@@ -1330,8 +1330,8 @@ window.JOURNAL = {
      "Mango smoothie": 80
     }
    },
-   "rating": 4.2,
-   "spot": 4.2
+   "rating": 4.7,
+   "spot": 4.7
   },
   {
    "id": "2026-11-27-lunch-buffet",
@@ -1432,7 +1432,7 @@ window.JOURNAL = {
     "dessert"
    ],
    "rating": 7.9,
-   "spot": 8.5
+   "spot": 8.3
   },
   {
    "id": "2026-11-27-temple-snacks",

@@ -448,11 +448,16 @@
   const round1 = x => Math.floor(x * 10 + 0.5 + 1e-9) / 10;
   const mean = vs => vs.reduce((a, b) => a + b, 0) / vs.length;
   const bestHalf = n => Math.ceil(n / 2);
-  const itemsScore = (e, rs) => {
-    if (!rs.length) return undefined;
-    if (e.spread || rs.length <= 3) return avg(rs);
-    const s = [...rs].sort((a, b) => b - a), k = bestHalf(s.length);
-    return round1(0.75 * mean(s.slice(0, k)) + 0.25 * mean(s.slice(k)));
+  // Drinks weigh half as much as food in every spot score — must match DRINK_WEIGHT in build.py.
+  const DRINK_WEIGHT = 0.5;
+  const wmean = ps => ps.reduce((t, [r, w]) => t + r * w, 0) / ps.reduce((t, [, w]) => t + w, 0);
+  // its = the scored items ({rating, tags}).
+  const itemsScore = (e, its) => {
+    if (!its.length) return undefined;
+    const ps = its.map(it => [it.rating, tagged(it, "drink") ? DRINK_WEIGHT : 1]);
+    if (e.spread || ps.length <= 3) return round1(wmean(ps));
+    const s = [...ps].sort((a, b) => b[0] - a[0]), k = bestHalf(s.length);
+    return round1(0.75 * wmean(s.slice(0, k)) + 0.25 * wmean(s.slice(k)));
   };
   const itemsScoreNote = (e, n) => e.spread ? `average of ${n} ${n === 1 ? "dish" : "dishes"}` : n > 3 ? `best ${bestHalf(n)} of ${n} count 75%, the rest 25%` : `average of ${n} ${n === 1 ? "item" : "items"}`;
   // Tags put a dish or item in extra categories: an entry's main ("tags" on the entry) or any item can be a dessert or a drink.
@@ -468,12 +473,12 @@
     if (typeof e.sides?.rating === "number") parts.push([e.sides.rating, 1]);
     else (e.sides?.items || []).forEach(it => { if (typeof it === "object" && typeof it.rating === "number") parts.push([it.rating, 1]); });
     if (typeof e.dessert?.rating === "number") parts.push([e.dessert.rating, 1]);
-    (e.drinks || []).forEach(d => { if (typeof d.rating === "number") parts.push([d.rating, 1]); });
+    (e.drinks || []).forEach(d => { if (typeof d.rating === "number") parts.push([d.rating, DRINK_WEIGHT]); });
     return parts;
   }
   function spotScore(e) {
     if (isDrink(e)) return null;
-    if (isMarket(e)) { const rs = ratedItems(e).map(it => it.rating); return rs.length && (e.spread || (e.items || []).length > 1) ? itemsScore(e, rs) : null; }
+    if (isMarket(e)) { const rs = ratedItems(e); return rs.length && (e.spread || (e.items || []).length > 1) ? itemsScore(e, rs) : null; }
     const parts = mealParts(e);
     if (!parts.length) return null;
     return round1(parts.reduce((t, [v, w]) => t + v * w, 0) / parts.reduce((t, [, w]) => t + w, 0));
@@ -664,7 +669,7 @@
       <section><h2 class="section-title">Top 3 spots</h2><p class="lede">The best places to eat so far, by spot score.</p>
         ${top.length ? `<div class="best-row">${top.map(e => card(e)).join("")}</div>` : `<p class="day-empty">No dishes scored yet.</p>`}</section>
       <section><h2 class="section-title">How scoring works</h2><p class="lede">Each main dish is scored 1–10 on four questions. Its score is a weighted average:</p>${weights}
-        <p class="lede">Every visit to a place gets a <strong>spot score</strong>. At a sit-down meal the main dish counts twice and the sides, dessert and drinks once each. A shared spread of dishes is a straight average. At a market, festival or 7-Eleven run each thing gets its own score: with 3 or fewer it's a straight average; with more, the best half counts 75% and the rest 25%, so the stars outweigh the duds. A lone drink or single street snack keeps its own score but isn't a spot. Ambiance is scored separately and never counts toward food.</p></section>
+        <p class="lede">Every visit to a place gets a <strong>spot score</strong>. At a sit-down meal the main dish counts twice and the sides and dessert once each. A meal of several dishes each scored on its own is an average of them. Drinks always count half as much as food. At a market, festival or 7-Eleven run each thing gets its own score: with 3 or fewer it's a straight average; with more, the best half counts 75% and the rest 25%, so the stars outweigh the duds. A lone drink or single street snack keeps its own score but isn't a spot. Ambiance is scored separately and never counts toward food.</p></section>
     </div>`;
   }
 
@@ -935,7 +940,7 @@
     if (isMarket(x) && Array.isArray(sc.marketItems)) {
       const its = sc.marketItems.filter(it => it && typeof it.name === "string" && it.name.trim())
         .map(it => ({ name: it.name.trim(), ...(() => { const o = (x.items || []).find(o => o.name === it.name.trim()); return { ...(o?.photo ? { photo: o.photo } : {}), ...(o?.tags ? { tags: o.tags } : {}) }; })(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(typeof it.note === "string" && it.note.trim() ? { note: it.note.trim() } : {}) }));
-      if (its.length) { x.items = its; const rs = its.filter(it => isScore(it.rating)).map(it => it.rating); if (rs.length) x.rating = itemsScore(x, rs); else delete x.rating; }
+      if (its.length) { x.items = its; const rs = its.filter(it => isScore(it.rating)); if (rs.length) x.rating = itemsScore(x, rs); else delete x.rating; }
     }
     if (isDrink(x) && isScore(sc.overall)) { x.scores = { ...(x.scores || {}), overall: sc.overall }; x.rating = sc.overall; }
     if (isScore(sc.sidesRating)) x.sides = { items: [], ...(x.sides || {}), rating: sc.sidesRating };
@@ -1092,7 +1097,7 @@
       const ok = mainDone(), drink = isDrink(e), market = isMarket(e);
       const mRated = market ? v.items.filter(it => it.name.trim() && isScore(it.rating)).sort((a, b) => b.rating - a.rating) : [];
       inner = `<p class="wiz-step">${total} of ${total} · ${esc(e.dish)}</p><h2 id="lbTitle">Check and save</h2>
-        ${ok ? `<div>${ratingHtml(market ? itemsScore(e, mRated.map(it => it.rating)) : drink ? v.overall : weighted(v))} <span class="wiz-q">${market ? itemsScoreNote(e, mRated.length) : drink ? "overall" : "main dish"}</span></div>` : `<p class="wiz-q">${market ? "Score at least one item." : drink ? "An overall score is needed." : "Flavour, value, texture and presentation are all needed."}</p>`}
+        ${ok ? `<div>${ratingHtml(market ? itemsScore(e, mRated.map(it => ({ rating: it.rating, tags: (e.items || []).find(o => o.name === it.name.trim())?.tags }))) : drink ? v.overall : weighted(v))} <span class="wiz-q">${market ? itemsScoreNote(e, mRated.length) : drink ? "overall" : "main dish"}</span></div>` : `<p class="wiz-q">${market ? "Score at least one item." : drink ? "An overall score is needed." : "Flavour, value, texture and presentation are all needed."}</p>`}
         <dl class="facts">${market ? mRated.map(it => `<dt>${esc(it.name)}</dt><dd>${it.rating.toFixed(1)}</dd>`).join("") : drink ? "" : Object.keys(RUBRIC).map(k => `<dt>${k[0].toUpperCase() + k.slice(1)} <small>${pct(k)}</small></dt><dd>${isScore(v[k]) ? v[k].toFixed(1) : "–"}</dd>`).join("")}
         ${isScore(v.sidesRating) ? `<dt>Sides</dt><dd>${v.sidesRating.toFixed(1)}</dd>` : ""}
         ${[...Object.entries(v.sideItems), ...Object.entries(v.drinkItems)].filter(([, r]) => isScore(r)).map(([n, r]) => `<dt>${esc(n)}</dt><dd>${r.toFixed(1)}</dd>`).join("")}
