@@ -1524,25 +1524,180 @@
     ]
   },
   {
-    "id": "2026-11-29-suntory-lychee-tea",
-    "date": "2026-11-29",
+    "id": "2026-11-30-airport-breakfast",
+    "date": "2026-11-30",
+    "meal": "market",
+    "course": "breakfast",
+    "seq": 1,
+    "dish": "American breakfast bonanza",
+    "description": "Layover at the Bangkok airport: KFC, McDonald's and Krispy Kreme, then a mocha.",
+    "place": {
+      "name": "Don Mueang Airport",
+      "area": "Bangkok"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "KFC spicy chicken wings",
+        "photo": "photos/2026-11-30-kfc-spicy-wings.jpg"
+      },
+      {
+        "name": "KFC shrimp rings",
+        "photo": "photos/2026-11-30-kfc-shrimp-rings-strips.jpg"
+      },
+      {
+        "name": "KFC chicken strips",
+        "photo": "photos/2026-11-30-kfc-shrimp-rings-strips.jpg"
+      },
+      {
+        "name": "McDonald's hash brown",
+        "photo": "photos/2026-11-30-mcdonalds-hash-brown.jpg"
+      },
+      {
+        "name": "Krispy Kreme doughnuts",
+        "note": "A dozen",
+        "photo": "photos/2026-11-30-krispy-kreme-dozen.jpg",
+        "tags": [
+          "dessert"
+        ]
+      },
+      {
+        "name": "Mocha",
+        "note": "MyBrew Specialty Coffee",
+        "photo": "photos/2026-11-30-mybrew-mocha.jpg",
+        "tags": [
+          "drink"
+        ]
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "note": "KFC ฿354 total"
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-30-kfc-spicy-wings.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "KFC spicy chicken wings in a paper bag, receipt on the table"
+      },
+      {
+        "src": "photos/2026-11-30-kfc-shrimp-rings-strips.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Box of KFC chicken strips, wings and breaded shrimp rings"
+      },
+      {
+        "src": "photos/2026-11-30-mcdonalds-hash-brown.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "McDonald's hash brown with a dab of ketchup in front of a Krispy Kreme box"
+      },
+      {
+        "src": "photos/2026-11-30-krispy-kreme-dozen.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Scott pulling a face over a box of a dozen Krispy Kreme doughnuts"
+      },
+      {
+        "src": "photos/2026-11-30-mybrew-mocha.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Iced mocha in a MyBrew cup at the airport gate"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-30-car-snacks",
+    "date": "2026-11-30",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Car snacks",
+    "place": {
+      "name": "On the road",
+      "area": "Krabi"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Suntory lychee tea",
+        "photo": "photos/2026-11-30-suntory-lychee-tea-2.jpg",
+        "tags": [
+          "drink"
+        ]
+      },
+      {
+        "name": "Lay's hot chili squid chips",
+        "photo": "photos/2026-11-30-lays-hot-chili-squid.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-11-30-suntory-lychee-tea-2.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bottle of Suntory Tea+ lychee tea held up in the car"
+      },
+      {
+        "src": "photos/2026-11-30-suntory-lychee-tea.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Suntory Tea+ lychee tea bottle held sideways in the car"
+      },
+      {
+        "src": "photos/2026-11-30-lays-hot-chili-squid.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Big pack of Lay's hot chili squid flavour chips"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-30-pad-kra-pao-chicken",
+    "date": "2026-11-30",
+    "meal": "lunch",
+    "seq": 3,
+    "dish": "Chicken pad kra pao",
+    "place": {
+      "name": "Bismillah Halal Food",
+      "area": "Ao Nang, Krabi"
+    },
+    "region": "koh-lanta",
+    "sides": {
+      "items": [
+        "Papaya salad (som tam)"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-11-30-papaya-salad.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Papaya salad with tomato, carrot, cucumber and lettuce in a takeaway box"
+      }
+    ]
+  },
+  {
+    "id": "2026-11-30-sunset-shake",
+    "date": "2026-11-30",
     "meal": "drink",
     "seq": 4,
-    "dish": "Suntory lychee tea",
+    "dish": "Pineapple shake",
     "place": {
-      "name": "Bottled",
-      "area": "Chiang Mai"
+      "name": "Beach bar",
+      "area": "Krabi"
     },
-    "region": "chiang-mai",
+    "region": "koh-lanta",
     "tags": [
       "drink"
     ],
     "photos": [
       {
-        "src": "photos/2026-11-29-suntory-lychee-tea.jpg",
-        "w": 1600,
-        "h": 1200,
-        "alt": "Bottle of Suntory Tea+ lychee tea held in a car"
+        "src": "photos/2026-11-30-sunset-shake.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Frosty pineapple shake with a pineapple wedge held up against a cloudy sunset over the sea"
       }
     ]
   }
