@@ -334,6 +334,16 @@
   .mk-title:focus { padding-left: .6em; }
   .multi-head:has(.mk-title) { align-items: center; gap: var(--s-3); }
   .mk-extra { display: grid; gap: var(--s-2); justify-items: start; }
+  /* Optional full review of one item: four compact rubric sliders, score computed live. */
+  .mk-mode { appearance: none; border: 0; background: none; padding: 4px 0; justify-self: start; font: 600 var(--step--1)/1.2 var(--font-body); color: var(--fern); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .mk-mode:focus-visible { outline: 2px solid var(--fern); outline-offset: 2px; }
+  .mk-axes { display: grid; gap: var(--s-3); padding: var(--s-3); border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--paper-raised); }
+  .mk-axis { display: grid; gap: 2px; }
+  .mk-axis > span { font: 600 var(--step--1)/1.2 var(--font-body); }
+  .mk-axis > span small { font-weight: 500; color: var(--ink-faint); margin-left: .4em; }
+  .mk-calc { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--s-2); border-top: 1px solid var(--rule); font: 600 var(--step--1)/1.2 var(--font-body); color: var(--ink-soft); }
+  .mk-calc b { font: 400 var(--step-1)/1 var(--font-display); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .market-list .mk-name .mk-qs { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .mk-note { field-sizing: content; min-height: 2.4em; resize: none; line-height: 1.35; }
   .score-note { color: var(--ink-faint); font-size: var(--step--1); font-weight: 600; }
   /* Share: Copy / Messages */
@@ -576,7 +586,7 @@
     const unrated = (e.items || []).filter(it => typeof it.rating !== "number");
     const cur = e.price?.currency, pr = e.price?.sides || {};
     const at = it => (e.photos || []).findIndex(p => p.src === it.photo);
-    const li = it => `<li data-slug="${esc(slug(it.name))}">${at(it) >= 0 ? `<button type="button" class="mk-thumb" data-goto="${at(it)}" aria-label="Show the photo of ${esc(it.name)}"><img src="${esc(it.photo)}" alt="" loading="lazy" decoding="async"></button>` : `<span class="mk-thumb" aria-hidden="true"></span>`}<span class="mk-name"><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${(e.items || []).length > 1 ? shareBtns(e, it, true) : ""}</span>
+    const li = it => `<li data-slug="${esc(slug(it.name))}">${at(it) >= 0 ? `<button type="button" class="mk-thumb" data-goto="${at(it)}" aria-label="Show the photo of ${esc(it.name)}"><img src="${esc(it.photo)}" alt="" loading="lazy" decoding="async"></button>` : `<span class="mk-thumb" aria-hidden="true"></span>`}<span class="mk-name"><b>${esc(it.name)}</b>${it.note ? `<small>${esc(it.note)}</small>` : ""}${it.scores ? `<small class="mk-qs">${Object.keys(RUBRIC).map(k => `${k[0].toUpperCase() + k.slice(1)} ${fmtScore(it.scores[k])}`).join(" · ")}</small>` : ""}${(e.items || []).length > 1 ? shareBtns(e, it, true) : ""}</span>
       ${isAmount(pr[it.name]) ? pricePair(pr[it.name], cur) : "<span></span>"}<span class="mk-score">${typeof it.rating === "number" ? fmtScore(it.rating) : "–"}</span></li>`;
     return `<ol class="market-list">${[...byScore(e), ...unrated].map(li).join("")}</ol>`;
   };
@@ -922,7 +932,7 @@
   /* ---------- Live scores (artifact db) ----------
      Scores entered on the page live in db collection "scores", one doc per entry id:
      { main: {flavour, texture, value, presentation}, description, sidesRating, sideItems: {name: n}, drinkItems: {name: n}, ambiance }
-     or, for markets, { marketItems: [{name, rating?, note?}], ambiance, price }.
+     or, for markets, { marketItems: [{name, rating?, note?, main?: {flavour, texture, value, presentation}}], ambiance, price }.
      They override the repo data; Claude folds them back into data/entries.json. */
   let db = null, canScore = false, dbScores = {};
   // Scores are 1.0–10.0 in steps of 0.1.
@@ -939,7 +949,8 @@
     }
     if (isMarket(x) && Array.isArray(sc.marketItems)) {
       const its = sc.marketItems.filter(it => it && typeof it.name === "string" && it.name.trim())
-        .map(it => ({ name: it.name.trim(), ...(() => { const o = (x.items || []).find(o => o.name === it.name.trim()); return { ...(o?.photo ? { photo: o.photo } : {}), ...(o?.tags ? { tags: o.tags } : {}) }; })(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(typeof it.note === "string" && it.note.trim() ? { note: it.note.trim() } : {}) }));
+        .map(it => ({ name: it.name.trim(), ...(() => { const o = (x.items || []).find(o => o.name === it.name.trim()); return { ...(o?.photo ? { photo: o.photo } : {}), ...(o?.tags ? { tags: o.tags } : {}) }; })(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(typeof it.note === "string" && it.note.trim() ? { note: it.note.trim() } : {}),
+          ...(fullMain(it.main) ? { scores: fullMain(it.main), rating: weighted(it.main) } : {}) }));
       if (its.length) { x.items = its; const rs = its.filter(it => isScore(it.rating)); if (rs.length) x.rating = itemsScore(x, rs); else delete x.rating; }
     }
     if (isDrink(x) && isScore(sc.overall)) { x.scores = { ...(x.scores || {}), overall: sc.overall }; x.rating = sc.overall; }
@@ -963,6 +974,8 @@
     const pr = cleanPrice(sc.price); if (pr) x.price = { ...(x.price || {}), ...pr };
     return x;
   }
+  // A full review of one item: all four rubric questions scored.
+  const fullMain = m => m && Object.keys(RUBRIC).every(k => isScore(m[k])) ? Object.fromEntries(Object.keys(RUBRIC).map(k => [k, m[k]])) : null;
   function cleanPrice(p) {
     if (!p || typeof p !== "object" || !FX[p.currency]) return null;
     const out = { currency: p.currency };
@@ -1014,7 +1027,7 @@
       v: {
         ...(e.scores?.main || {}), ...(prev.main || {}),
         overall: prev.overall ?? e.scores?.overall,
-        items: (e.items || []).map(it => ({ name: it.name, rating: it.rating, note: it.note || "", price: e.price?.sides?.[it.name] })),
+        items: (e.items || []).map(it => ({ name: it.name, rating: it.rating, note: it.note || "", price: e.price?.sides?.[it.name], full: !!it.scores, main: { ...(it.scores || {}) } })),
         sidesRating: prev.sidesRating ?? (e.scores?.main && isScore(e.sides?.rating) ? e.sides.rating : undefined),
         sideItems: { ...sideItems, ...(prev.sideItems || {}) },
         drinkItems: { ...Object.fromEntries((e.drinks || []).filter(d => isScore(d.rating)).map(d => [d.name, d.rating])), ...(prev.drinkItems || {}) },
@@ -1078,7 +1091,10 @@
       const marketForm = `<ul class="multi mk-form">${v.items.map((it, k) => `<li>
           <div class="multi-head"><input type="text" class="mk-in mk-title" data-iname="${k}" value="${esc(it.name)}" placeholder="Item name" aria-label="Item ${k + 1} name">
             <button type="button" class="clear" data-iremove="${k}" aria-label="Remove ${esc(it.name || "this item")}">Remove</button></div>
-          ${scaleRow("i:" + k, it.rating, true, it.name || `Item ${k + 1}`)}
+          ${it.full ? `<div class="mk-axes">${Object.keys(RUBRIC).map(q => `<div class="mk-axis"><span>${q[0].toUpperCase() + q.slice(1)}<small>${pct(q)}</small></span>${scaleRow(`q:${k}:${q}`, it.main[q], true, `${it.name || `Item ${k + 1}`} ${q}`)}</div>`).join("")}
+            <p class="mk-calc" data-icalc="${k}"><span>Score</span><b>${isScore(it.rating) && fullMain(it.main) ? it.rating.toFixed(1) : "–"}</b></p></div>`
+            : scaleRow("i:" + k, it.rating, true, it.name || `Item ${k + 1}`)}
+          <button type="button" class="mk-mode" data-ifull="${k}" aria-expanded="${!!it.full}">${it.full ? "Single score instead" : "Full review"}</button>
           <div class="mk-extra"><textarea class="mk-in mk-note" rows="1" data-inote="${k}" placeholder="Quick note (optional)" aria-label="${esc(it.name || "Item")} note">${esc(it.note)}</textarea>
             <label class="mk-price"><span aria-hidden="true">${SYM[v.price.currency] || v.price.currency}</span><input type="text" class="mk-in" inputmode="decimal" data-iprice="${k}" value="${isAmount(it.price) ? it.price : ""}" placeholder="Price" aria-label="${esc(it.name || "Item")} price in ${v.price.currency}"></label></div>
         </li>`).join("")}</ul>
@@ -1129,7 +1145,7 @@
     let msg = dlg.querySelector(".wiz-msg");
     if (!msg) { msg = document.createElement("p"); msg.className = "wiz-msg"; msg.setAttribute("role", "status"); dlg.querySelector(".wiz-nav").before(msg); }
     btn.disabled = true; msg.textContent = "Saving…";
-    const doc = isMarket(e) ? { marketItems: v.items.filter(it => it.name.trim()).map(it => ({ name: it.name.trim(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(it.note.trim() ? { note: it.note.trim() } : {}) })), updatedAt: new Date().toISOString() }
+    const doc = isMarket(e) ? { marketItems: v.items.filter(it => it.name.trim()).map(it => ({ name: it.name.trim(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(it.note.trim() ? { note: it.note.trim() } : {}), ...(it.full && fullMain(it.main) ? { main: fullMain(it.main) } : {}) })), updatedAt: new Date().toISOString() }
       : isDrink(e) ? { overall: v.overall, updatedAt: new Date().toISOString() }
       : { main: Object.fromEntries(Object.keys(RUBRIC).map(k => [k, v[k]])), updatedAt: new Date().toISOString() };
     if (isScore(v.sidesRating)) doc.sidesRating = v.sidesRating;
@@ -1154,6 +1170,16 @@
     if (!wiz) return;
     const j = ev.target.closest("[data-jump]");
     if (j) { setScale(j.closest(".scale"), +j.dataset.jump); return; }
+    const fl = ev.target.closest("[data-ifull]");
+    if (fl) {
+      const k = +fl.dataset.ifull, it = wiz.v.items[k];
+      it.full = !it.full;
+      // Back to a single score: keep the computed score as the starting value; a full review starts empty.
+      if (it.full) it.rating = fullMain(it.main) ? weighted(it.main) : undefined;
+      drawWizard();
+      dlg.querySelector(`[data-ifull="${k}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     const rm = ev.target.closest("[data-iremove]");
     if (rm) { wiz.v.items.splice(+rm.dataset.iremove, 1); drawWizard(); return; }
     const c = ev.target.closest("[data-clear]");
@@ -1172,7 +1198,12 @@
   });
   function setScale(box, val, from) {
     const f = box.dataset.for, s = wiz.st[wiz.i];
-    if (s.kind === "market") wiz.v.items[+f.slice(2)].rating = val;
+    if (s.kind === "market" && f.startsWith("q:")) {
+      const [, k, q] = f.split(":"), it = wiz.v.items[+k];
+      it.main[q] = val;
+      const m = fullMain(it.main); it.rating = m ? weighted(m) : undefined;
+      const out = dlg.querySelector(`[data-icalc="${k}"] b`); if (out) out.textContent = m ? it.rating.toFixed(1) : "–";
+    } else if (s.kind === "market") wiz.v.items[+f.slice(2)].rating = val;
     else if (s.multi) wiz.v[s.key][f] = val; else wiz.v[s.key] = val;
     box.classList.remove("unset");
     if (from !== "range") box.querySelector('input[type="range"]').value = val;
@@ -1225,7 +1256,7 @@
     if (!wiz || !ev.target.matches("[data-iadd]")) return;
     ev.preventDefault();
     const name = ev.target.elements.n.value.trim(); if (!name) return;
-    wiz.v.items.push({ name, rating: undefined, note: "" }); drawWizard();
+    wiz.v.items.push({ name, rating: undefined, note: "", full: false, main: {} }); drawWizard();
     dlg.querySelector(`[data-iname="${wiz.v.items.length - 1}"]`)?.closest("li").querySelector('input[type="range"]')?.focus();
   });
   dlg.addEventListener("close", () => { wiz = null; if (location.hash.startsWith("#dish-")) history.replaceState(null, "", "#days"); });

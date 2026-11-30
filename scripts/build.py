@@ -236,6 +236,9 @@ def main():
                 seen.add(it["name"])
                 if it.get("photo") and it["photo"] not in [ph["src"] for ph in e.get("photos", [])]:
                     fail(f"{eid}: market item '{it['name']}' photo must be one of the entry's photos")
+                if "scores" in it:
+                    # Optional full review of one item: the four rubric questions; its rating is computed from them.
+                    it["rating"] = dish_score(it["scores"], eid, f"item '{it['name']}'")
                 ir = it.get("rating")
                 if ir is not None and not (isinstance(ir, (int, float)) and 1 <= ir <= 10):
                     fail(f"{eid}: market item '{it['name']}' rating must be 1–10")
