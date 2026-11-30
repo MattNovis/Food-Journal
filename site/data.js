@@ -309,6 +309,7 @@ window.JOURNAL = {
   "THB": 33.5,
   "TWD": 32.9
  },
+ "site": "https://mattsfoodjournal.vercel.app",
  "entries": [
   {
    "id": "2026-11-22-qdoba-chicken-bowl",
@@ -335,7 +336,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 2,
-   "rating": 6.7
+   "rating": 6.7,
+   "spot": 6.7
   },
   {
    "id": "2026-11-23-starlux-pork-congee",
@@ -365,7 +367,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 1,
-   "rating": 7.3
+   "rating": 7.3,
+   "spot": 6.4
   },
   {
    "id": "2026-11-22-starlux-beef-bulgogi",
@@ -405,7 +408,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 1,
-   "rating": 7.3
+   "rating": 7.3,
+   "spot": 6.0
   },
   {
    "id": "2026-11-23-taoyuan-soup-dumplings",
@@ -454,7 +458,8 @@ window.JOURNAL = {
     "currency": "USD",
     "main": 8.99
    },
-   "rating": 8.3
+   "rating": 8.3,
+   "spot": 7.9
   },
   {
    "id": "2026-11-24-starlux-garlic-butter-chicken",
@@ -506,7 +511,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 1,
-   "rating": 5.3
+   "rating": 5.3,
+   "spot": 5.7
   },
   {
    "id": "2026-11-24-braised-duck-noodles",
@@ -540,7 +546,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 3,
-   "rating": 7.8
+   "rating": 7.8,
+   "spot": 7.8
   },
   {
    "id": "2026-11-24-chicken-tikka-masala",
@@ -590,7 +597,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 4,
-   "rating": 7.0
+   "rating": 7.0,
+   "spot": 7.8
   },
   {
    "id": "2026-11-24-golden-moon-mochi-tea",
@@ -714,7 +722,8 @@ window.JOURNAL = {
      "value": 7.5
     }
    },
-   "rating": 7.4
+   "rating": 7.4,
+   "spot": 7.4
   },
   {
    "id": "2026-11-25-pork-noodles",
@@ -761,7 +770,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 10,
-   "rating": 8.3
+   "rating": 8.3,
+   "spot": 7.9
   },
   {
    "id": "2026-11-25-khao-soi-chicken",
@@ -795,7 +805,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 10,
-   "rating": 7.7
+   "rating": 7.7,
+   "spot": 7.7
   },
   {
    "id": "2026-11-25-yee-peng-river-festival",
@@ -906,7 +917,8 @@ window.JOURNAL = {
      "Thai tea": 40
     }
    },
-   "rating": 6.3
+   "rating": 6.3,
+   "spot": 6.3
   },
   {
    "id": "2026-11-25-thai-tea",
@@ -990,7 +1002,8 @@ window.JOURNAL = {
    "tags": [
     "dessert"
    ],
-   "rating": 6.8
+   "rating": 6.8,
+   "spot": 6.8
   },
   {
    "id": "2026-11-26-thai-cooking-class",
@@ -1071,7 +1084,8 @@ window.JOURNAL = {
    ],
    "spread": true,
    "course": "lunch",
-   "rating": 8.3
+   "rating": 8.3,
+   "spot": 8.3
   },
   {
    "id": "2026-11-26-shinkanzen-sushi",
@@ -1146,7 +1160,8 @@ window.JOURNAL = {
    ],
    "spread": true,
    "course": "dinner",
-   "rating": 7.6
+   "rating": 7.6,
+   "spot": 7.6
   },
   {
    "id": "2026-11-26-pups-thai-tea",
@@ -1239,7 +1254,8 @@ window.JOURNAL = {
      "Sweet pork croissant sandwich": 30
     }
    },
-   "rating": 7.4
+   "rating": 7.4,
+   "spot": 7.4
   },
   {
    "id": "2026-11-27-fried-chicken-stick",
@@ -1321,7 +1337,8 @@ window.JOURNAL = {
      "Mango smoothie": 80
     }
    },
-   "rating": 4.2
+   "rating": 4.2,
+   "spot": 4.2
   },
   {
    "id": "2026-11-27-lunch-buffet",
@@ -1376,7 +1393,8 @@ window.JOURNAL = {
    "course": "lunch",
    "ambiance": 5,
    "spread": true,
-   "rating": 7.7
+   "rating": 7.7,
+   "spot": 7.7
   },
   {
    "id": "2026-11-27-lalitta-coconut-cake",
@@ -1425,7 +1443,8 @@ window.JOURNAL = {
    "tags": [
     "dessert"
    ],
-   "rating": 7.9
+   "rating": 7.9,
+   "spot": 8.5
   },
   {
    "id": "2026-11-27-temple-snacks",
@@ -1493,7 +1512,8 @@ window.JOURNAL = {
      "Taro bun": 15
     }
    },
-   "rating": 8.6
+   "rating": 8.6,
+   "spot": 8.6
   },
   {
    "id": "2026-11-27-chicken-skewers",
@@ -1565,7 +1585,8 @@ window.JOURNAL = {
     }
    },
    "ambiance": 8,
-   "rating": 9.0
+   "rating": 9.0,
+   "spot": 9.0
   }
  ]
 };

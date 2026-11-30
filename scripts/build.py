@@ -6,10 +6,13 @@ site/data.js (window.JOURNAL = {...}). The page loads data.js and photos/*.
 
 Usage: python3 scripts/build.py
 """
+import datetime
+import html
 import json
 import math
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +38,8 @@ def dish_score(qs, eid, label):
 # Local currency per US dollar (approximate, fixed for the trip). THB from the Atlas plan (Nov 11);
 # TWD from converters around Nov 19, 2026. Add a currency here before using it in an entry.
 FX = {"USD": 1, "THB": 33.5, "TWD": 32.9}
+# The family site (Vercel). Share links and iMessage preview pages point here.
+SITE = "https://mattsfoodjournal.vercel.app"
 
 
 def check_amount(v, eid, label):
@@ -48,6 +53,86 @@ MEALS = {"breakfast", "lunch", "dinner", "snack", "dessert", "drink", "market"}
 def avg_score(vals):
     # Round half up to one decimal — must match avg() in site/index.html.
     return math.floor(sum(vals) * 10 / len(vals) + 0.5) / 10
+
+
+def round1(x):
+    return math.floor(x * 10 + 0.5 + 1e-9) / 10
+
+
+def tagged(x, t):
+    return isinstance(x, dict) and t in (x.get("tags") or [])
+
+
+def spot_score(e):
+    # Must match spotScore() in site/index.html (the page recomputes it with live db scores).
+    if e.get("meal") == "drink":
+        return None
+    if e.get("meal") == "market":
+        rs = [it["rating"] for it in e.get("items", []) if isinstance(it.get("rating"), (int, float))]
+        if rs and (e.get("spread") or len(e.get("items", [])) > 1):
+            return items_score(e, rs)
+        return None
+    if not isinstance(e.get("rating"), (int, float)):
+        return None
+    parts = [(e["rating"], 1 if tagged(e, "dessert") or tagged(e, "drink") else 2)]
+    sd = e.get("sides") or {}
+    if isinstance(sd.get("rating"), (int, float)):
+        parts.append((sd["rating"], 1))
+    else:
+        parts += [(it["rating"], 1) for it in sd.get("items", []) if isinstance(it, dict) and isinstance(it.get("rating"), (int, float))]
+    dz = (e.get("dessert") or {}).get("rating")
+    if isinstance(dz, (int, float)):
+        parts.append((dz, 1))
+    return round1(sum(v * w for v, w in parts) / sum(w for _, w in parts))
+
+
+def slug(s):
+    # Must match slug() in site/index.html.
+    s = unicodedata.normalize("NFKD", str(s)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def write_share_pages(entries, trip):
+    """One tiny page per dish (and per item in an outing) under site/d/: Open Graph tags so iMessage shows a
+    photo card ("Dish · 9.0/10"), then it forwards to the dish on the family site."""
+    out = ROOT / "site/d"
+    if out.exists():
+        for f in out.glob("*.html"):
+            f.unlink()
+    out.mkdir(exist_ok=True)
+    regions = trip.get("regions", {})
+
+    def page(name, title, desc, img, target):
+        h = html.escape
+        url = f"{SITE}/d/{name}.html"
+        og_img = f'<meta property="og:image" content="{h(SITE + "/" + img)}">\n<meta name="twitter:card" content="summary_large_image">\n' if img else ""
+        (out / f"{name}.html").write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{h(title)}</title>
+<meta property="og:site_name" content="Dishspatch">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{h(title)}">
+<meta property="og:description" content="{h(desc)}">
+<meta property="og:url" content="{h(url)}">
+{og_img}<meta http-equiv="refresh" content="0; url={h(target)}">
+<script>location.replace({json.dumps(target)});</script>
+</head><body style="font-family:system-ui,sans-serif;background:#f4eedb;color:#12251a;padding:24px">
+<p><a href="{h(target)}">{h(title)}</a></p></body></html>
+""")
+
+    for e in entries:
+        where = ", ".join(x for x in [(e.get("place") or {}).get("name"), (e.get("place") or {}).get("area") or regions.get(e["region"])] if x)
+        when = datetime.date.fromisoformat(e["date"]).strftime("%a %-d %b")
+        desc = " · ".join(x for x in ["Dishspatch", where, when] if x)
+        sc = e.get("spot", e.get("rating"))
+        photo = (e.get("photos") or [{}])[0].get("src")
+        page(e["id"], e["dish"] + (f" · {sc:.1f}/10" if isinstance(sc, (int, float)) else ""), desc, photo, f"/#dish-{e['id']}")
+        if e.get("meal") == "market" and len(e.get("items", [])) > 1:
+            for it in e["items"]:
+                r = it.get("rating")
+                t = it["name"] + (f" · {r:.1f}/10" if isinstance(r, (int, float)) else "") + f" · {e['dish']}"
+                page(f"{e['id']}--{slug(it['name'])}", t, desc, it.get("photo") or photo, f"/#dish-{e['id']}/{slug(it['name'])}")
 
 
 def items_score(e, vals):
@@ -188,7 +273,12 @@ def main():
     order = {m: i for i, m in enumerate(["breakfast", "lunch", "snack", "dinner", "market", "dessert", "drink"])}
     # seq (optional) = Matt's order within a day; then time, then meal type.
     entries.sort(key=lambda e: (e["date"], e.get("seq", 0), e.get("time") or "", order.get(e.get("course") or e.get("meal"), 9)))
-    bundle = {"trip": trip, "rubric": RUBRIC, "fx": FX, "entries": entries}
+    for e in entries:
+        sp = spot_score(e)
+        if sp is not None:
+            e["spot"] = sp
+    write_share_pages(entries, trip)
+    bundle = {"trip": trip, "rubric": RUBRIC, "fx": FX, "site": SITE, "entries": entries}
     js = "window.JOURNAL = " + json.dumps(bundle, ensure_ascii=False, indent=1) + ";\n"
     (ROOT / "site/data.js").write_text(js)
     print(f"build: {len(entries)} entries, {sum(len(e.get('photos', [])) for e in entries)} photos → site/data.js")
