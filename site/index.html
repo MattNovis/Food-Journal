@@ -771,7 +771,7 @@
     } else if (rank.kind === "mains") {
       const meals = pool.filter(e => !isDrink(e) && !isMarket(e) && !notMain(e));
       rows = meals.filter(e => typeof e.rating === "number").map(e => ({ e, title: e.dish, sub: where(e), score: e.rating }));
-      pool.filter(isSpread).forEach(e => byScore(e).filter(it => !notMain(it)).forEach(it => rows.push({ e, title: it.name, sub: [it.note ? esc(it.note) : "", where(e)].filter(Boolean).join(" · "), score: it.rating, photo: it.photo })));
+      pool.filter(isSpread).forEach(e => byScore(e).filter(it => !notMain(it) && !tagged(it, "side")).forEach(it => rows.push({ e, title: it.name, sub: [it.note ? esc(it.note) : "", where(e)].filter(Boolean).join(" · "), score: it.rating, photo: it.photo })));
       const un = meals.filter(e => typeof e.rating !== "number");
       if (un.length) rest = `Not scored yet: ${un.map(e => esc(e.dish)).join(", ")}.`;
     } else if (rank.kind === "drinks") {
@@ -800,6 +800,8 @@
         if (typeof sd.rating === "number") rows.push({ e, title: `All sides with the ${e.dish.toLowerCase()}`, sub: esc((sd.items || []).map(sideName).join(", ")) || where(e), score: sd.rating });
         (sd.items || []).forEach(it => { if (typeof it === "object" && typeof it.rating === "number") rows.push({ e, title: it.name, sub: `With the ${esc(e.dish.toLowerCase())} · ${where(e)}`, score: it.rating }); });
       });
+      pool.filter(isMarket).forEach(e => ratedItems(e).filter(it => tagged(it, "side"))
+        .forEach(it => rows.push({ e, title: it.name, sub: `At ${esc(e.dish)} · ${where(e)}`, score: it.rating, photo: it.photo })));
     }
     rows.sort((a, b) => b.score - a.score || a.e.date.localeCompare(b.e.date));
     const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;

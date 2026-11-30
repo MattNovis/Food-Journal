@@ -1714,31 +1714,51 @@ window.JOURNAL = {
   {
    "id": "2026-11-28-pluto-cafe",
    "date": "2026-11-28",
-   "meal": "lunch",
+   "meal": "market",
+   "course": "lunch",
+   "spread": true,
    "seq": 4,
-   "dish": "Truffle pasta",
+   "dish": "Pluto Cafe",
    "place": {
     "name": "Pluto Cafe",
     "area": "Chiang Mai"
    },
    "region": "chiang-mai",
-   "sides": {
-    "items": [
-     "Potato basket (fries, potato, sweet potato, taro)",
-     {
-      "name": "Lemon yuzu black tea",
-      "tags": [
-       "drink"
-      ]
-     }
-    ]
-   },
-   "dessert": {
-    "items": [
-     "Burnt matcha cheesecake",
-     "Tiramisu"
-    ]
-   },
+   "items": [
+    {
+     "name": "Truffle pasta",
+     "photo": "photos/2026-11-28-truffle-pasta.jpg"
+    },
+    {
+     "name": "Potato basket",
+     "note": "Fries, potato, sweet potato and taro with three dips",
+     "photo": "photos/2026-11-28-potato-basket.jpg",
+     "tags": [
+      "side"
+     ]
+    },
+    {
+     "name": "Burnt matcha cheesecake",
+     "photo": "photos/2026-11-28-burnt-matcha-cheesecake.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Tiramisu",
+     "photo": "photos/2026-11-28-tiramisu.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Lemon yuzu black tea",
+     "photo": "photos/2026-11-28-lemon-yuzu-black-tea.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
    "photos": [
     {
      "src": "photos/2026-11-28-truffle-pasta.jpg",

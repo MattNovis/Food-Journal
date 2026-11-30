@@ -193,7 +193,7 @@ def main():
             fail(f"{eid}: course (the meal label for a market-style entry) must be breakfast|lunch|dinner|snack|dessert, on meal: market only")
         if "spread" in e and (e.get("meal") != "market" or e["spread"] is not True):
             fail(f"{eid}: spread: true marks a sit-down meal of several dishes, on meal: market only")
-        TAGS = {"dessert", "drink"}
+        TAGS = {"dessert", "drink", "side"}
         bad = lambda x: isinstance(x, dict) and "tags" in x and (not isinstance(x["tags"], list) or not set(x["tags"]) <= TAGS)
         if bad(e) or any(bad(it) for it in e.get("items", [])) or any(bad(it) for it in (e.get("sides") or {}).get("items", [])):
             fail(f"{eid}: tags must be a list drawn from {sorted(TAGS)}")
