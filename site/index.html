@@ -329,6 +329,7 @@
   .multi-head:has(.mk-title) { align-items: center; gap: var(--s-3); }
   .mk-extra { display: grid; gap: var(--s-2); justify-items: start; }
   .mk-note { field-sizing: content; min-height: 2.4em; resize: none; line-height: 1.35; }
+  .score-note { color: var(--ink-faint); font-size: var(--step--1); font-weight: 600; }
   .wiz-comment { display: block; width: 100%; min-height: 5.5em; margin-top: var(--s-3); }
   .facts dd.wiz-cmt { text-align: left; font-weight: 400; }
   .mk-price { position: relative; width: 7.5em; }
@@ -422,20 +423,48 @@
   const isStreet = e => isMarket(e) && !e.spread;
   const mealLabel = e => e.course || (isMarket(e) ? "street food" : e.meal);  // course labels an item-list entry breakfast/lunch/…
   const avg = vals => Math.floor(vals.reduce((a, b) => a + b, 0) * 10 / vals.length + 0.5) / 10;  // must match avg_score() in build.py
-  // Must match items_score() in build.py.
+  // Item-list score — must match items_score() in build.py.
+  //   Spread, or 3 items or fewer: straight average.
+  //   More than 3: top half (rounded up) 75%, bottom half 25% — the stars outweigh the duds, which still count a little.
+  const round1 = x => Math.floor(x * 10 + 0.5 + 1e-9) / 10;
+  const mean = vs => vs.reduce((a, b) => a + b, 0) / vs.length;
   const bestHalf = n => Math.ceil(n / 2);
-  const itemsScore = (e, rs) => !rs.length ? undefined : e.spread ? avg(rs) : avg([...rs].sort((a, b) => b - a).slice(0, bestHalf(rs.length)));
-  const itemsScoreNote = (e, n) => e.spread ? `average of ${n} ${n === 1 ? "dish" : "dishes"}` : n > 1 ? `best ${bestHalf(n)} of ${n} items` : "1 item";
+  const itemsScore = (e, rs) => {
+    if (!rs.length) return undefined;
+    if (e.spread || rs.length <= 3) return avg(rs);
+    const s = [...rs].sort((a, b) => b - a), k = bestHalf(s.length);
+    return round1(0.75 * mean(s.slice(0, k)) + 0.25 * mean(s.slice(k)));
+  };
+  const itemsScoreNote = (e, n) => e.spread ? `average of ${n} ${n === 1 ? "dish" : "dishes"}` : n > 3 ? `best ${bestHalf(n)} of ${n} count 75%, the rest 25%` : `average of ${n} ${n === 1 ? "item" : "items"}`;
+  // Tags put a dish or item in extra categories: an entry's main ("tags" on the entry) or any item can be a dessert or a drink.
+  const tagged = (x, t) => Array.isArray(x?.tags) && x.tags.includes(t);
+  // Spot score: how good it was to eat at this place, this visit.
+  //   Sit-down meal: the main counts twice (once if the "main" is really a dessert or drink); the sides score
+  //   (or each scored side), the dessert and scored drinks count once each.
+  //   Spread / street outing / 7-Eleven run: the item-list score above.
+  //   A lone drink or a single street snack is not a spot.
+  function spotScore(e) {
+    if (isDrink(e)) return null;
+    if (isMarket(e)) { const rs = ratedItems(e).map(it => it.rating); return rs.length && (e.spread || (e.items || []).length > 1) ? itemsScore(e, rs) : null; }
+    if (typeof e.rating !== "number") return null;
+    const parts = [[e.rating, tagged(e, "dessert") || tagged(e, "drink") ? 1 : 2]];
+    if (typeof e.sides?.rating === "number") parts.push([e.sides.rating, 1]);
+    else (e.sides?.items || []).forEach(it => { if (typeof it === "object" && typeof it.rating === "number") parts.push([it.rating, 1]); });
+    if (typeof e.dessert?.rating === "number") parts.push([e.dessert.rating, 1]);
+    return round1(parts.reduce((t, [v, w]) => t + v * w, 0) / parts.reduce((t, [, w]) => t + w, 0));
+  }
+  const shown = e => typeof e.spot === "number" ? e.spot : typeof e.rating === "number" ? e.rating : null;
   const ratedItems = e => (e.items || []).filter(it => typeof it.rating === "number");
   const byScore = e => [...ratedItems(e)].sort((a, b) => b.rating - a.rating);
   const hasScore = e => isMarket(e) ? ratedItems(e).length > 0 : isDrink(e) ? typeof e.scores?.overall === "number" : !!e.scores?.main;
   function derive() {
     priced = entries.filter(e => mealUsd(e) !== null);
-    rated = entries.filter(e => typeof e.rating === "number" && !isDrink(e) && !isStreet(e));  // meals (incl. sit-down spreads); drinks and street food rank separately
+    entries.forEach(e => { e.spot = spotScore(e); });
+    rated = entries.filter(e => typeof e.spot === "number");  // spots: every meal, spread and outing; lone drinks and single snacks rank separately
     totalUsd = priced.reduce((s, e) => s + mealUsd(e), 0);
-    avgRating = rated.length ? rated.reduce((s, e) => s + e.rating, 0) / rated.length : null;
+    avgRating = rated.length ? rated.reduce((s, e) => s + e.spot, 0) / rated.length : null;
     daysWithFood = new Set(entries.map(e => e.date)).size;
-    topRating = rated.length ? Math.max(...rated.map(e => e.rating)) : null;
+    topRating = rated.length ? Math.max(...rated.map(e => e.spot)) : null;
   }
 
   $("#tagline").textContent = "Matt's food reviews from his trip to Thailand!";
@@ -521,12 +550,12 @@
 
   function card(e) {
     const p = (e.photos || [])[0];
-    const isTop = !isDrink(e) && typeof e.rating === "number" && e.rating === topRating && rated.length > 1;
+    const isTop = typeof e.spot === "number" && e.spot === topRating && rated.length > 1;
     return `<button type="button" class="dish" data-region="${esc(e.region)}" data-id="${esc(e.id)}" aria-label="${esc(e.dish)}, details">
       <figure class="${p ? "" : "nophoto"}">
         ${p ? `<img src="${esc(p.src)}" alt="${esc(p.alt || e.dish)}" width="${p.w || 1200}" height="${p.h || 1500}" loading="lazy" decoding="async">`
             : `<div class="noimg">${ICON.bowl}</div>`}
-        ${typeof e.rating === "number" ? `<span class="badge ${isTop ? "top" : ""}">${ratingHtml(e.rating)}</span>` : ""}
+        ${shown(e) !== null ? `<span class="badge ${isTop ? "top" : ""}">${ratingHtml(shown(e))}</span>` : ""}
       </figure>
       <h3>${esc(e.dish)}</h3>
       ${e.thaiName ? `<p class="thai" lang="th">${esc(e.thaiName)}</p>` : ""}
@@ -577,16 +606,16 @@
       </a></section>`;
   }
   function homeView() {
-    const top = [...rated].sort((a, b) => b.rating - a.rating || a.date.localeCompare(b.date)).slice(0, 3);
+    const top = [...rated].sort((a, b) => b.spot - a.spot || a.date.localeCompare(b.date)).slice(0, 3);
     const Q = { flavour: "Is it well seasoned and balanced? Does it taste good?", texture: "How it feels to eat: bite, crispness, tenderness.", value: "Was it worth what it cost?", presentation: "Did it look good and arrive well put together?" };
     const weights = `<ul class="weights">${Object.keys(RUBRIC).map(k => `<li><span class="w-name">${k[0].toUpperCase() + k.slice(1)}</span><span class="w-bar"><i style="--w:${pct(k)}"></i></span><span class="w-pct">${pct(k)}</span><span class="w-q">${Q[k] || ""}</span></li>`).join("")}</ul>`;
     return `<div class="intro">
       <section><h2 class="section-title">The trip</h2><p class="lede">Six legs. Tap one to see what was eaten there.</p>${stripHtml()}</section>
       ${ydayHtml()}
-      <section><h2 class="section-title">Top 3 meals</h2><p class="lede">The highest-scoring main dishes so far.</p>
+      <section><h2 class="section-title">Top 3 spots</h2><p class="lede">The best places to eat so far, by spot score.</p>
         ${top.length ? `<div class="best-row">${top.map(card).join("")}</div>` : `<p class="day-empty">No dishes scored yet.</p>`}</section>
       <section><h2 class="section-title">How scoring works</h2><p class="lede">Each main dish is scored 1–10 on four questions. Its score is a weighted average:</p>${weights}
-        <p class="lede">Drinks get one score. Street food (a festival, a market, a 7-Eleven run or a single snack) scores each thing on its own with a quick note; the outing's score is the average of its best half, so a cheap miss you tossed doesn't sink it. A sit-down meal of several dishes takes the plain average of its dishes. Ambiance is scored separately and never counts toward food.</p></section>
+        <p class="lede">Every visit to a place gets a <strong>spot score</strong>. At a sit-down meal the main dish counts twice and the sides, dessert and drinks once each. A shared spread of dishes is a straight average. At a market, festival or 7-Eleven run each thing gets its own score: with 3 or fewer it's a straight average; with more, the best half counts 75% and the rest 25%, so the stars outweigh the duds. A lone drink or single street snack keeps its own score but isn't a spot. Ambiance is scored separately and never counts toward food.</p></section>
     </div>`;
   }
 
@@ -629,8 +658,8 @@
   const openDays = new Set();
   function dayCard(d, items) {
     const i = trip.days.indexOf(d);
-    const scored = items.filter(e => typeof e.rating === "number");
-    const avgDay = scored.length ? avg(scored.map(e => e.rating)) : null;
+    const scored = items.filter(e => shown(e) !== null);
+    const avgDay = scored.length ? avg(scored.map(shown)) : null;
     const cands = items.flatMap(e => isMarket(e)
       ? ratedItems(e).map(it => ({ e, name: it.name, rating: it.rating, src: it.photo || e.photos?.[0]?.src }))
       : typeof e.rating === "number" ? [{ e, name: e.dish, rating: e.rating, src: e.photos?.[0]?.src }] : []);
@@ -665,7 +694,7 @@
   /* Best to worst: mains or sides, filtered by where and which meal. */
   const MEAL_ORDER = ["breakfast", "lunch", "dinner", "snack", "street food", "dessert", "drink"];
   const cap1 = s => s[0].toUpperCase() + s.slice(1);
-  const rank = { kind: "mains", loc: "all", meal: "all" };
+  const rank = { kind: "spots", loc: "all", meal: "all" };
   function rankRow(n, e, title, sub, score, photo) {
     const p = photo ? (e.photos || []).find(x => x.src === photo) : isMarket(e) ? null : (e.photos || [])[0];
     return `<li><button type="button" class="rank-row" data-id="${esc(e.id)}" aria-label="${n}. ${esc(title)}, ${fmtScore(score)} out of 10, details">
@@ -682,25 +711,40 @@
     const pool = entries.filter(e => (rank.loc === "all" || e.region === rank.loc) && (rank.meal === "all" || mealLabel(e) === rank.meal));
     const where = e => [e.place?.name, shortDate(e.date)].filter(Boolean).map(esc).join(" · ");
     let rows = [], rest = "";
-    if (rank.kind === "market") {
+    const notMain = x => tagged(x, "dessert") || tagged(x, "drink");
+    const sideObjs = e => (e.sides?.items || []).filter(it => typeof it === "object");
+    if (rank.kind === "spots") {
+      rows = pool.filter(e => typeof e.spot === "number").map(e => ({ e, title: e.dish, sub: where(e), score: e.spot }));
+    } else if (rank.kind === "market") {
       const mk = pool.filter(isStreet);
       mk.forEach(e => byScore(e).forEach(it => rows.push({ e, title: it.name, sub: [it.note ? esc(it.note) : "", where(e)].filter(Boolean).join(" · "), score: it.rating, photo: it.photo })));
       const un = mk.flatMap(e => e.items.filter(it => typeof it.rating !== "number").map(it => it.name));
       if (un.length) rest = `Not scored yet: ${un.map(esc).join(", ")}.`;
     } else if (rank.kind === "mains") {
-      const meals = pool.filter(e => !isDrink(e) && !isStreet(e));
+      const meals = pool.filter(e => !isDrink(e) && !isMarket(e) && !notMain(e));
       rows = meals.filter(e => typeof e.rating === "number").map(e => ({ e, title: e.dish, sub: where(e), score: e.rating }));
+      pool.filter(isSpread).forEach(e => byScore(e).filter(it => !notMain(it)).forEach(it => rows.push({ e, title: it.name, sub: [it.note ? esc(it.note) : "", where(e)].filter(Boolean).join(" · "), score: it.rating, photo: it.photo })));
       const un = meals.filter(e => typeof e.rating !== "number");
       if (un.length) rest = `Not scored yet: ${un.map(e => esc(e.dish)).join(", ")}.`;
     } else if (rank.kind === "drinks") {
       const drinks = pool.filter(isDrink);
       rows = drinks.filter(e => typeof e.rating === "number").map(e => ({ e, title: e.dish, sub: where(e), score: e.rating }));
+      pool.forEach(e => {
+        if (!isDrink(e) && tagged(e, "drink") && typeof e.rating === "number") rows.push({ e, title: e.dish, sub: where(e), score: e.rating });
+        [...ratedItems(e), ...sideObjs(e).filter(it => typeof it.rating === "number")].filter(it => tagged(it, "drink"))
+          .forEach(it => rows.push({ e, title: it.name, sub: `At ${esc(e.dish)} · ${where(e)}`, score: it.rating, photo: it.photo }));
+      });
       const un = drinks.filter(e => typeof e.rating !== "number");
       if (un.length) rest = `Not scored yet: ${un.map(e => esc(e.dish)).join(", ")}.`;
     } else if (rank.kind === "desserts") {
       pool.forEach(e => {
         const d = e.dessert; if (!d || typeof d.rating !== "number") return;
         rows.push({ e, title: dessertItems(e).join(", ") || `Dessert with the ${e.dish.toLowerCase()}`, sub: `With the ${esc(e.dish.toLowerCase())} · ${where(e)}`, score: d.rating });
+      });
+      pool.forEach(e => {
+        if (tagged(e, "dessert") && typeof e.rating === "number") rows.push({ e, title: e.dish, sub: where(e), score: e.rating });
+        [...ratedItems(e), ...sideObjs(e).filter(it => typeof it.rating === "number")].filter(it => tagged(it, "dessert"))
+          .forEach(it => rows.push({ e, title: it.name, sub: `At ${esc(e.dish)} · ${where(e)}`, score: it.rating, photo: it.photo }));
       });
     } else {
       pool.forEach(e => {
@@ -713,12 +757,12 @@
     const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? " selected" : ""}>${esc(label)}</option>`;
     const filters = `<div class="filters">
       <div class="field"><span id="kindLbl">Rank</span><div class="seg" role="group" aria-labelledby="kindLbl">
-        ${[["mains", "Main dishes"], ["market", "Street food"], ["sides", "Sides"], ["desserts", "Desserts"], ["drinks", "Drinks"]].map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${rank.kind === k}">${l}</button>`).join("")}</div></div>
+        ${[["spots", "Spots"], ["mains", "Main dishes"], ["market", "Street food"], ["sides", "Sides"], ["desserts", "Desserts"], ["drinks", "Drinks"]].map(([k, l]) => `<button type="button" data-kind="${k}" aria-pressed="${rank.kind === k}">${l}</button>`).join("")}</div></div>
       <label class="field"><span>Location</span><select data-filter="loc">${opt("all", "Everywhere", rank.loc)}${locs.map(k => opt(k, regionName(k), rank.loc)).join("")}</select></label>
       <label class="field"><span>Meal</span><select data-filter="meal">${opt("all", "All meals", rank.meal)}${meals.map(m => opt(m, cap1(m), rank.meal)).join("")}</select></label>
     </div>`;
     const list = rows.length ? `<ol class="rank">${rows.map((r, i) => rankRow(i + 1, r.e, r.title, r.sub, r.score, r.photo)).join("")}</ol>`
-      : `<p class="day-empty" style="margin-top:var(--s-6)">${({ market: "No scored street food", sides: "No scored sides", desserts: "No scored desserts", drinks: "No scored drinks" })[rank.kind] || "No scored dishes"} for these filters yet.</p>`;
+      : `<p class="day-empty" style="margin-top:var(--s-6)">${({ spots: "No scored spots", market: "No scored street food", sides: "No scored sides", desserts: "No scored desserts", drinks: "No scored drinks" })[rank.kind] || "No scored dishes"} for these filters yet.</p>`;
     return `<div class="view-intro"><h2 class="section-title">Best to worst</h2>${filters}${list}${rest ? `<p class="rank-rest">${rest}</p>` : ""}</div>`;
   }
 
@@ -765,7 +809,7 @@
           <span class="region-tag" data-region="${esc(e.region)}">${esc(regionName(e.region))}</span>
           <h2 id="lbTitle">${esc(e.dish)}</h2>
           ${e.thaiName ? `<p class="thai" lang="th">${esc(e.thaiName)}</p>` : ""}
-          ${typeof e.rating === "number" ? `<div>${ratingHtml(e.rating)} <span style="color:var(--ink-faint);font-size:var(--step--1);font-weight:600">${isMarket(e) ? itemsScoreNote(e, ratedItems(e).length) : isDrink(e) ? "overall" : "main dish"}</span></div>` : ""}
+          ${shown(e) !== null ? `<div>${ratingHtml(shown(e))} <span class="score-note">${typeof e.spot === "number" ? `spot score · ${isMarket(e) ? itemsScoreNote(e, ratedItems(e).length) : `main dish ${fmtScore(e.rating)}${e.spot !== e.rating ? (tagged(e, "dessert") || tagged(e, "drink") ? ", averaged with the rest" : " counts twice, plus the rest") : ""}`}` : isDrink(e) ? "overall" : isMarket(e) ? "single snack" : "main dish"}</span></div>` : ""}
           ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ""}
           ${breakdown(e)}
           ${isMarket(e) ? marketList(e) : ""}
@@ -823,7 +867,7 @@
     }
     if (isMarket(x) && Array.isArray(sc.marketItems)) {
       const its = sc.marketItems.filter(it => it && typeof it.name === "string" && it.name.trim())
-        .map(it => ({ name: it.name.trim(), ...((x.items || []).find(o => o.name === it.name.trim())?.photo ? { photo: x.items.find(o => o.name === it.name.trim()).photo } : {}), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(typeof it.note === "string" && it.note.trim() ? { note: it.note.trim() } : {}) }));
+        .map(it => ({ name: it.name.trim(), ...(() => { const o = (x.items || []).find(o => o.name === it.name.trim()); return { ...(o?.photo ? { photo: o.photo } : {}), ...(o?.tags ? { tags: o.tags } : {}) }; })(), ...(isScore(it.rating) ? { rating: it.rating } : {}), ...(typeof it.note === "string" && it.note.trim() ? { note: it.note.trim() } : {}) }));
       if (its.length) { x.items = its; const rs = its.filter(it => isScore(it.rating)).map(it => it.rating); if (rs.length) x.rating = itemsScore(x, rs); else delete x.rating; }
     }
     if (isDrink(x) && isScore(sc.overall)) { x.scores = { ...(x.scores || {}), overall: sc.overall }; x.rating = sc.overall; }

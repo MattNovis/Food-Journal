@@ -52,12 +52,13 @@ def avg_score(vals):
 
 def items_score(e, vals):
     # Item-list entries — must match itemsScore() in site/index.html.
-    # Sit-down spread (spread: true): plain average. Street food: average of the best half (rounded up),
-    # so a cheap miss that got tossed doesn't sink the outing.
-    if e.get("spread"):
+    # Spread, or 3 items or fewer: straight average. More than 3: top half (rounded up) 75%, bottom half 25%.
+    if e.get("spread") or len(vals) <= 3:
         return avg_score(vals)
-    best = sorted(vals, reverse=True)[: math.ceil(len(vals) / 2)]
-    return avg_score(best)
+    s = sorted(vals, reverse=True)
+    k = math.ceil(len(s) / 2)
+    x = 0.75 * sum(s[:k]) / k + 0.25 * sum(s[k:]) / (len(s) - k)
+    return math.floor(x * 10 + 0.5 + 1e-9) / 10
 
 
 def fail(msg):
@@ -96,6 +97,10 @@ def main():
             fail(f"{eid}: course (the meal label for a market-style entry) must be breakfast|lunch|dinner|snack|dessert, on meal: market only")
         if "spread" in e and (e.get("meal") != "market" or e["spread"] is not True):
             fail(f"{eid}: spread: true marks a sit-down meal of several dishes, on meal: market only")
+        TAGS = {"dessert", "drink"}
+        bad = lambda x: isinstance(x, dict) and "tags" in x and (not isinstance(x["tags"], list) or not set(x["tags"]) <= TAGS)
+        if bad(e) or any(bad(it) for it in e.get("items", [])) or any(bad(it) for it in (e.get("sides") or {}).get("items", [])):
+            fail(f"{eid}: tags must be a list drawn from {sorted(TAGS)}")
         if "seq" in e and not isinstance(e["seq"], int):
             fail(f"{eid}: seq (order within the day) must be an integer")
         if e.get("meal") == "market":

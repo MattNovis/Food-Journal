@@ -386,7 +386,12 @@ window.JOURNAL = {
       "name": "Fruit",
       "rating": 7.7
      },
-     "Hot tea",
+     {
+      "name": "Hot tea",
+      "tags": [
+       "drink"
+      ]
+     },
      "Rest of the tray"
     ],
     "note": "Tasty fruit. Walked around with a hot tea, which was a delight. The rest was classic airline food."
@@ -427,7 +432,12 @@ window.JOURNAL = {
      "Hot and sour soup",
      "Smashed cucumbers",
      "Hot cabbage",
-     "Milk tea"
+     {
+      "name": "Milk tea",
+      "tags": [
+       "drink"
+      ]
+     }
     ],
     "note": "Good but nothing special. The soup was good and tasted like pepper, the cucumbers were a good fresh addition, and the hot cabbage was mid."
    },
@@ -802,7 +812,10 @@ window.JOURNAL = {
      "name": "Thai tea",
      "note": "It had cream cheese in it. It was unnecessary but think of it as like sweet whipped cream cheese icing",
      "rating": 6.8,
-     "photo": "photos/2026-11-25-thai-tea-market.jpg"
+     "photo": "photos/2026-11-25-thai-tea-market.jpg",
+     "tags": [
+      "drink"
+     ]
     },
     {
      "name": "Thai sausage",
@@ -825,7 +838,10 @@ window.JOURNAL = {
      "name": "Caramel loaf",
      "note": "Sweet bread pretty mid had no personality",
      "rating": 3.9,
-     "photo": "photos/2026-11-25-caramel-loaf.jpg"
+     "photo": "photos/2026-11-25-caramel-loaf.jpg",
+     "tags": [
+      "dessert"
+     ]
     },
     {
      "name": "Grasshoppers",
@@ -890,7 +906,7 @@ window.JOURNAL = {
      "Thai tea": 40
     }
    },
-   "rating": 7.4
+   "rating": 6.3
   },
   {
    "id": "2026-11-25-thai-tea",
@@ -939,7 +955,12 @@ window.JOURNAL = {
    },
    "sides": {
     "items": [
-     "Iced vanilla latte"
+     {
+      "name": "Iced vanilla latte",
+      "tags": [
+       "drink"
+      ]
+     }
     ]
    },
    "region": "chiang-mai",
@@ -966,6 +987,9 @@ window.JOURNAL = {
     }
    },
    "ambiance": 6.6,
+   "tags": [
+    "dessert"
+   ],
    "rating": 6.8
   },
   {
@@ -1001,7 +1025,10 @@ window.JOURNAL = {
      "name": "Mango sticky rice",
      "note": "Tasty as always, but we didn't really make this: they made and steamed the rice, cut the mango and plated it for us lmao. We just coloured the rice",
      "rating": 8,
-     "photo": "photos/2026-11-26-mango-sticky-rice.jpg"
+     "photo": "photos/2026-11-26-mango-sticky-rice.jpg",
+     "tags": [
+      "dessert"
+     ]
     }
    ],
    "photos": [
@@ -1177,7 +1204,10 @@ window.JOURNAL = {
      "name": "Ginseng energy drink",
      "note": "Weird energy drink tasted like redbull but more herbal",
      "rating": 7,
-     "photo": "photos/2026-11-27-ginseng-drink.jpg"
+     "photo": "photos/2026-11-27-ginseng-drink.jpg",
+     "tags": [
+      "drink"
+     ]
     }
    ],
    "photos": [
@@ -1209,7 +1239,7 @@ window.JOURNAL = {
      "Sweet pork croissant sandwich": 30
     }
    },
-   "rating": 7.6
+   "rating": 7.4
   },
   {
    "id": "2026-11-27-fried-chicken-stick",
@@ -1262,7 +1292,10 @@ window.JOURNAL = {
     {
      "name": "Mango smoothie",
      "note": "Didn’t have real mango was syrup based very sad",
-     "rating": 2.8
+     "rating": 2.8,
+     "tags": [
+      "drink"
+     ]
     },
     {
      "name": "Mango",
@@ -1288,7 +1321,7 @@ window.JOURNAL = {
      "Mango smoothie": 80
     }
    },
-   "rating": 5.6
+   "rating": 4.2
   },
   {
    "id": "2026-11-27-lunch-buffet",
@@ -1359,7 +1392,10 @@ window.JOURNAL = {
     "items": [
      {
       "name": "Orange juice Americano",
-      "rating": 9.1
+      "rating": 9.1,
+      "tags": [
+       "drink"
+      ]
      }
     ]
    },
@@ -1386,6 +1422,9 @@ window.JOURNAL = {
      "value": 7
     }
    },
+   "tags": [
+    "dessert"
+   ],
    "rating": 7.9
   },
   {
@@ -1403,13 +1442,19 @@ window.JOURNAL = {
      "name": "Coconut ice cream",
      "note": "Favorite desert of the trip so far. Tender coconut, sweet cream, sticky rice(worked really well) sesame and peanut it was wonderful creamy refreshing and sweet",
      "rating": 9.3,
-     "photo": "photos/2026-11-27-coconut-ice-cream.jpg"
+     "photo": "photos/2026-11-27-coconut-ice-cream.jpg",
+     "tags": [
+      "dessert"
+     ]
     },
     {
      "name": "Taro bun",
      "note": "This little cloud of magic was jiggly and magical wow",
      "rating": 9.1,
-     "photo": "photos/2026-11-27-taro-bun.jpg"
+     "photo": "photos/2026-11-27-taro-bun.jpg",
+     "tags": [
+      "dessert"
+     ]
     },
     {
      "name": "Thai sausage",
@@ -1448,7 +1493,7 @@ window.JOURNAL = {
      "Taro bun": 15
     }
    },
-   "rating": 9.2
+   "rating": 8.6
   },
   {
    "id": "2026-11-27-chicken-skewers",
