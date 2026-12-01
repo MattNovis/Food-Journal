@@ -1669,14 +1669,20 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Green curry with chicken",
+     "note": "Tasty but didn’t have any chicken",
+     "rating": 7.8,
      "photo": "photos/2026-11-28-green-curry-pad-kra-pao.jpg"
     },
     {
      "name": "Pork pad kra pao",
+     "note": "Very tasty but they microwaved both of these from the service counter was a bit of a bummer but very good flavor",
+     "rating": 8.3,
      "photo": "photos/2026-11-28-green-curry-pad-kra-pao.jpg"
     },
     {
      "name": "Lemon honey Americano",
+     "note": "Too acidic was almost the truth maybe a cold brew medium roast coffee and it would be the truth",
+     "rating": 6.1,
      "tags": [
       "drink"
      ]
@@ -1689,7 +1695,18 @@ window.JOURNAL = {
      "h": 1200,
      "alt": "Plate of rice with stir-fried holy basil pork and a bowl of green chicken curry, two cups of clear soup beside it"
     }
-   ]
+   ],
+   "ambiance": 6,
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Green curry with chicken": 50,
+     "Lemon honey Americano": 60,
+     "Pork pad kra pao": 50
+    }
+   },
+   "rating": 7.7,
+   "spot": 7.7
   },
   {
    "id": "2026-11-28-pluto-cafe",
@@ -1707,11 +1724,14 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Truffle pasta",
+     "note": "So tasty super random - Scott and I just went to work on our scuba online course. And found this gem with craft food and desserts\n\nCrispy cheese was a great taste and texture touch",
+     "rating": 8.6,
      "photo": "photos/2026-11-28-truffle-pasta.jpg"
     },
     {
      "name": "Potato basket",
-     "note": "Fries, potato, sweet potato and taro with three dips",
+     "note": "Fries, potato, sweet potato and taro with three dips\n\nOne dip was good the others were meh \n\nOverall underwhelming but solid",
+     "rating": 6.1,
      "photo": "photos/2026-11-28-potato-basket.jpg",
      "tags": [
       "side"
@@ -1719,6 +1739,8 @@ window.JOURNAL = {
     },
     {
      "name": "Burnt matcha cheesecake",
+     "note": "Tasty but I still don’t like cheese cake that much but I think they objectively did a good job",
+     "rating": 8,
      "photo": "photos/2026-11-28-burnt-matcha-cheesecake.jpg",
      "tags": [
       "dessert"
@@ -1726,6 +1748,8 @@ window.JOURNAL = {
     },
     {
      "name": "Tiramisu",
+     "note": "Good but too much coco powder on top made it a bit bitter and dry",
+     "rating": 6.9,
      "photo": "photos/2026-11-28-tiramisu.jpg",
      "tags": [
       "dessert"
@@ -1733,6 +1757,8 @@ window.JOURNAL = {
     },
     {
      "name": "Lemon yuzu black tea",
+     "note": "Wowza bright refreshing and tasty",
+     "rating": 9.5,
      "photo": "photos/2026-11-28-lemon-yuzu-black-tea.jpg",
      "tags": [
       "drink"
@@ -1770,7 +1796,20 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Tiramisu dusted with cocoa in a metal coupe"
     }
-   ]
+   ],
+   "ambiance": 9.1,
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Burnt matcha cheesecake": 120,
+     "Lemon yuzu black tea": 60,
+     "Potato basket": 100,
+     "Tiramisu": 100,
+     "Truffle pasta": 140
+    }
+   },
+   "rating": 7.6,
+   "spot": 7.6
   },
   {
    "id": "2026-11-28-vegan-khao-soi",
@@ -1790,7 +1829,23 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Bowl of vegan khao soi with egg noodles, crispy noodle nest and curry broth"
     }
-   ]
+   ],
+   "description": "Didn’t realize this was vegan until afterwards! Just thought the chicken was a little bit funky but solid meal and lovely staff.",
+   "scores": {
+    "main": {
+     "flavour": 8,
+     "texture": 8,
+     "value": 9,
+     "presentation": 8
+    }
+   },
+   "ambiance": 6,
+   "price": {
+    "currency": "THB",
+    "main": 65
+   },
+   "rating": 8.2,
+   "spot": 8.2
   },
   {
    "id": "2026-11-29-7-eleven-breakfast",
@@ -1858,10 +1913,22 @@ window.JOURNAL = {
    ]
   },
   {
+   "id": "2026-11-29-spicy-pork-noodle-soup",
+   "date": "2026-11-29",
+   "meal": "snack",
+   "seq": 3,
+   "dish": "Spicy pork rice noodle soup",
+   "place": {
+    "name": "Famous market",
+    "area": "Chiang Mai"
+   },
+   "region": "chiang-mai"
+  },
+  {
    "id": "2026-11-29-korean-bbq",
    "date": "2026-11-29",
    "meal": "dinner",
-   "seq": 3,
+   "seq": 4,
    "dish": "All-you-can-eat Korean BBQ",
    "place": {
     "name": "Korean BBQ buffet",
