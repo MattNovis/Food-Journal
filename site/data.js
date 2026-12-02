@@ -1863,18 +1863,32 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Thai Red Bull",
+     "note": "These are fun little herbal redbull like drinks with 50mg caffeine",
+     "rating": 8,
      "tags": [
       "drink"
      ]
     },
     {
-     "name": "Thai cream bun"
+     "name": "Thai cream bun",
+     "note": "Mid! Like a Hawaiian sweet roll with weird earthy cream",
+     "rating": 5.1
     },
     {
      "name": "Coconut pancakes",
-     "note": "Soft creamy coconut top with a jelly, mochi-like bottom. From Joe, our birding guide."
+     "note": "Soft creamy coconut top with a jelly, mochi-like bottom. From Joe, our birding guide.",
+     "rating": 9
     }
-   ]
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Thai Red Bull": 10,
+     "Thai cream bun": 30
+    }
+   },
+   "rating": 7.2,
+   "spot": 7.2
   },
   {
    "id": "2026-11-29-khao-soi-chicken",
@@ -1884,7 +1898,8 @@ window.JOURNAL = {
    "dish": "Khao soi with chicken drumstick",
    "drinks": [
     {
-     "name": "Thai tea"
+     "name": "Thai tea",
+     "rating": 9
     }
    ],
    "place": {
@@ -1910,7 +1925,19 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Nearly finished iced Thai tea held up over a blue tablecloth"
     }
-   ]
+   ],
+   "description": "This spot didn’t have a single word in English - our birding tour guide stopped us here and hot damn was it unbelievable. So tasty and by far the best Khao Soi I’ve had here. Thai was fire also",
+   "scores": {
+    "main": {
+     "flavour": 9.6,
+     "texture": 9,
+     "value": 9,
+     "presentation": 8
+    }
+   },
+   "ambiance": 4,
+   "rating": 9.2,
+   "spot": 9.2
   },
   {
    "id": "2026-11-29-spicy-pork-noodle-soup",
@@ -1922,7 +1949,22 @@ window.JOURNAL = {
     "name": "Famous market",
     "area": "Chiang Mai"
    },
-   "region": "chiang-mai"
+   "region": "chiang-mai",
+   "description": "Was right out side the market and was super tasty- had pork blood chunks which freaked me out more after I found out what they were whoops. Kinda like a meaty tasty tofu",
+   "scores": {
+    "main": {
+     "flavour": 8.5,
+     "texture": 6,
+     "value": 10,
+     "presentation": 8
+    }
+   },
+   "price": {
+    "currency": "THB",
+    "main": 40
+   },
+   "rating": 8.3,
+   "spot": 8.3
   },
   {
    "id": "2026-11-29-korean-bbq",
@@ -1964,7 +2006,25 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Grill late in the meal with charred beef, prawns, enoki and a skewer"
     }
-   ]
+   ],
+   "description": "I think this was a skill issue resturant. Awesome food pork belly, shaved serloin, marinated chicken, seafood tons of veggies Kim chi, drinks icecream and more it was awesome. But I didn’t really know what I was doing or how to correctly cook or do anything. So didn’t get the most out of it oh well still very cool and crazy value for the cost",
+   "scores": {
+    "main": {
+     "flavour": 7.7,
+     "texture": 6.5,
+     "value": 10,
+     "presentation": 9
+    }
+   },
+   "ambiance": 8.5,
+   "dessert": {
+    "items": [
+     "Green apple ice cream"
+    ],
+    "rating": 7.4
+   },
+   "rating": 8.1,
+   "spot": 7.9
   },
   {
    "id": "2026-11-30-airport-breakfast",
@@ -1982,23 +2042,32 @@ window.JOURNAL = {
    "items": [
     {
      "name": "KFC spicy chicken wings",
+     "note": "Spicy fried chicken locals really liked it and said we need to try airport probably wasn’t the best example",
+     "rating": 5.9,
      "photo": "photos/2026-11-30-kfc-spicy-wings.jpg"
     },
     {
      "name": "KFC shrimp rings",
+     "note": "Fried shrimp ring it was weird",
+     "rating": 6.4,
      "photo": "photos/2026-11-30-kfc-shrimp-rings-strips.jpg"
     },
     {
      "name": "KFC chicken strips",
+     "note": "No dipping sauce",
+     "rating": 5.3,
      "photo": "photos/2026-11-30-kfc-shrimp-rings-strips.jpg"
     },
     {
      "name": "McDonald's hash brown",
+     "note": "Exactly the same still tasty fried potato",
+     "rating": 5.6,
      "photo": "photos/2026-11-30-mcdonalds-hash-brown.jpg"
     },
     {
      "name": "Krispy Kreme doughnuts",
-     "note": "A dozen",
+     "note": "A dozen this was hilarious took them to the beach later and that felt criminal",
+     "rating": 7.8,
      "photo": "photos/2026-11-30-krispy-kreme-dozen.jpg",
      "tags": [
       "dessert"
@@ -2006,7 +2075,8 @@ window.JOURNAL = {
     },
     {
      "name": "Mocha",
-     "note": "MyBrew Specialty Coffee",
+     "note": "Not too sweet very nice",
+     "rating": 8.8,
      "photo": "photos/2026-11-30-mybrew-mocha.jpg",
      "tags": [
       "drink"
@@ -2015,6 +2085,11 @@ window.JOURNAL = {
    ],
    "price": {
     "currency": "THB",
+    "sides": {
+     "KFC spicy chicken wings": 250,
+     "Krispy Kreme doughnuts": 250,
+     "Mocha": 60
+    },
     "note": "KFC ฿354 total"
    },
    "photos": [
@@ -2048,7 +2123,10 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Iced mocha in a MyBrew cup at the airport gate"
     }
-   ]
+   ],
+   "ambiance": 3.4,
+   "rating": 7.0,
+   "spot": 7.0
   },
   {
    "id": "2026-11-30-car-snacks",
@@ -2065,6 +2143,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Suntory lychee tea",
+     "note": "Way too sweet",
+     "rating": 4.3,
      "photo": "photos/2026-11-30-suntory-lychee-tea-2.jpg",
      "tags": [
       "drink"
@@ -2072,6 +2152,8 @@ window.JOURNAL = {
     },
     {
      "name": "Lay's hot chili squid chips",
+     "note": "Salty seafood ish hot chip tasty but still a potato chip",
+     "rating": 8,
      "photo": "photos/2026-11-30-lays-hot-chili-squid.jpg"
     }
    ],
@@ -2094,24 +2176,39 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Big pack of Lay's hot chili squid flavour chips"
     }
-   ]
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Lay's hot chili squid chips": 35,
+     "Suntory lychee tea": 30
+    }
+   },
+   "rating": 6.8,
+   "spot": 6.8
   },
   {
    "id": "2026-11-30-pad-kra-pao-chicken",
    "date": "2026-11-30",
-   "meal": "lunch",
+   "meal": "market",
+   "course": "lunch",
+   "spread": true,
    "seq": 3,
-   "dish": "Chicken pad kra pao",
+   "dish": "Chicken pad kra pao + papaya salad (som tam)",
    "place": {
     "name": "Bismillah Halal Food",
     "area": "Ao Nang, Krabi"
    },
    "region": "koh-lanta",
-   "sides": {
-    "items": [
-     "Papaya salad (som tam)"
-    ]
-   },
+   "items": [
+    {
+     "name": "Chicken pad kra pao"
+    },
+    {
+     "name": "Papaya salad (som tam)",
+     "photo": "photos/2026-11-30-papaya-salad.jpg"
+    }
+   ],
    "photos": [
     {
      "src": "photos/2026-11-30-papaya-salad.jpg",
