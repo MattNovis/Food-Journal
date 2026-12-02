@@ -2287,14 +2287,32 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Fried pork belly (moo sam chan tod)",
-     "photo": "photos/2026-11-30-fried-pork-belly.jpg"
+     "note": "So tasty the dipping sauces were incredible",
+     "scores": {
+      "flavour": 9,
+      "presentation": 9.3,
+      "texture": 10,
+      "value": 8.8
+     },
+     "photo": "photos/2026-11-30-fried-pork-belly.jpg",
+     "rating": 9.2
     },
     {
      "name": "Sour hot snapper soup (gaeng som pla kapong)",
-     "photo": "photos/2026-11-30-sour-snapper-soup.jpg"
+     "note": "Holy hell this made my flavor receptors explode the only sad part is I had to mostly take to go because we had a massage booked at 9pm and I had to leave.",
+     "scores": {
+      "flavour": 9.8,
+      "presentation": 8.5,
+      "texture": 8.4,
+      "value": 8.7
+     },
+     "photo": "photos/2026-11-30-sour-snapper-soup.jpg",
+     "rating": 9.2
     },
     {
      "name": "Tom yum cocktail",
+     "note": "Fun but more novelty then tasty",
+     "rating": 6.7,
      "photo": "photos/2026-11-30-tom-yum-cocktail.jpg",
      "tags": [
       "drink"
@@ -2320,7 +2338,18 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Tom yum cocktail with lime, lemongrass and chili over ice, KoDam table number behind"
     }
-   ]
+   ],
+   "ambiance": 9.5,
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Fried pork belly (moo sam chan tod)": 150,
+     "Sour hot snapper soup (gaeng som pla kapong)": 150,
+     "Tom yum cocktail": 150
+    }
+   },
+   "rating": 8.7,
+   "spot": 8.7
   },
   {
    "id": "2026-12-01-red-curry-fried-snapper",
@@ -2340,7 +2369,23 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Fried snapper under red curry coconut sauce with cauliflower, baby corn, carrot and long beans, salad on the side"
     }
-   ]
+   ],
+   "scores": {
+    "main": {
+     "flavour": 6.5,
+     "presentation": 8.5,
+     "texture": 7.4,
+     "value": 6
+    }
+   },
+   "ambiance": 6.7,
+   "description": "Wasn’t bad just didn’t taste like much",
+   "price": {
+    "currency": "THB",
+    "main": 300
+   },
+   "rating": 6.8,
+   "spot": 6.8
   },
   {
    "id": "2026-12-01-roti-and-smoothie",
@@ -2357,6 +2402,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Banana Nutella roti",
+     "note": "Yum basically a Thai crepe but folded up square very tasty",
+     "rating": 8.4,
      "photo": "photos/2026-12-01-banana-nutella-roti.jpg",
      "tags": [
       "dessert"
@@ -2364,6 +2411,8 @@ window.JOURNAL = {
     },
     {
      "name": "Mango passion fruit smoothie",
+     "note": "Kinda icy don’t recommend passion fruit it was crunch with the seed bits",
+     "rating": 6.3,
      "photo": "photos/2026-12-01-mango-passion-fruit-smoothie.jpg",
      "tags": [
       "drink"
@@ -2383,7 +2432,16 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Mango passion fruit smoothie with seeds, outside a shop"
     }
-   ]
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Banana Nutella roti": 50,
+     "Mango passion fruit smoothie": 60
+    }
+   },
+   "rating": 7.7,
+   "spot": 7.7
   },
   {
    "id": "2026-12-01-tom-yum-goong",
@@ -2408,7 +2466,23 @@ window.JOURNAL = {
      "h": 1200,
      "alt": "Creamy tom yum goong with prawns, mushrooms and herbs, rice and tomato on the side"
     }
-   ]
+   ],
+   "scores": {
+    "main": {
+     "flavour": 9.3,
+     "presentation": 9.5,
+     "texture": 9.4,
+     "value": 9
+    }
+   },
+   "ambiance": 4.6,
+   "description": "I think this was more like tom kah then tom yum but wow was it incredible was very similar to our Bahn Thai back home in flavor profile. Gave very generous portion as well very very good!",
+   "price": {
+    "currency": "THB",
+    "main": 200
+   },
+   "rating": 9.3,
+   "spot": 9.3
   },
   {
    "id": "2026-12-01-passion-fruit-ice-cream",
@@ -2425,6 +2499,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Passion fruit ice cream",
+     "note": "Bright and refreshing!",
+     "rating": 8.5,
      "photo": "photos/2026-12-01-passion-fruit-ice-cream.jpg",
      "tags": [
       "dessert"
@@ -2438,7 +2514,9 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Passion fruit ice cream with mint in a ribbed glass, held up on the beach at night"
     }
-   ]
+   ],
+   "ambiance": 10,
+   "rating": 8.5
   },
   {
    "id": "2026-12-02-yogurt-chicken-soup",
@@ -2456,10 +2534,14 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Yogurt bowl",
+     "note": "Mid it’s a yogurt bowl",
+     "rating": 6.1,
      "photo": "photos/2026-12-02-yogurt-chicken-soup.jpg"
     },
     {
      "name": "Chicken soup",
+     "note": "Tasty but a little weird",
+     "rating": 6.7,
      "photo": "photos/2026-12-02-yogurt-chicken-soup.jpg"
     }
    ],
@@ -2470,7 +2552,9 @@ window.JOURNAL = {
      "h": 1200,
      "alt": "Empty yogurt bowl beside a clear chicken soup with cabbage, egg tofu and a pork meatball"
     }
-   ]
+   ],
+   "rating": 6.4,
+   "spot": 6.4
   },
   {
    "id": "2026-12-02-bao-and-porridge",
@@ -2488,10 +2572,19 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Pork bao buns (salapao)",
-     "photo": "photos/2026-12-02-pork-bao.jpg"
+     "scores": {
+      "flavour": 6.6,
+      "presentation": 5,
+      "texture": 3.9,
+      "value": 7.9
+     },
+     "photo": "photos/2026-12-02-pork-bao.jpg",
+     "rating": 6.2
     },
     {
      "name": "Century egg pork porridge (jok)",
+     "note": "Centrum egg weirded me out not great compared to other portages I’ve had",
+     "rating": 6,
      "photo": "photos/2026-12-02-century-egg-porridge.jpg"
     }
    ],
@@ -2508,7 +2601,9 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Rice porridge with century egg, pork meatballs, ginger, fried garlic and spring onion"
     }
-   ]
+   ],
+   "rating": 6.1,
+   "spot": 6.1
   },
   {
    "id": "2026-12-02-lemon-thai-tea",
@@ -2531,7 +2626,12 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Iced lemon tea in a takeaway cup and bag, held up by the road"
     }
-   ]
+   ],
+   "scores": {
+    "overall": 6.4
+   },
+   "description": "Thai milk tea is better",
+   "rating": 6.4
   }
  ]
 };
