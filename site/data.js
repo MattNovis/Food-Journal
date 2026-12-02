@@ -2202,11 +2202,27 @@ window.JOURNAL = {
    "region": "koh-lanta",
    "items": [
     {
-     "name": "Chicken pad kra pao"
+     "name": "Chicken pad kra pao",
+     "note": "Super flavorful and tasty no complaints quality food and reasonable price given the higher costa costs",
+     "scores": {
+      "flavour": 9.4,
+      "texture": 8.9,
+      "value": 9.2,
+      "presentation": 9.3
+     },
+     "rating": 9.3
     },
     {
      "name": "Papaya salad (som tam)",
-     "photo": "photos/2026-11-30-papaya-salad.jpg"
+     "note": "Holy wow this was incredible I had a Thai papaya salad before but this blew it out of the god damn water I think this has been the best thing I’ve had so far.",
+     "scores": {
+      "flavour": 9.9,
+      "texture": 9.5,
+      "value": 9,
+      "presentation": 9
+     },
+     "photo": "photos/2026-11-30-papaya-salad.jpg",
+     "rating": 9.6
     }
    ],
    "photos": [
@@ -2216,7 +2232,16 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Papaya salad with tomato, carrot, cucumber and lettuce in a takeaway box"
     }
-   ]
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Chicken pad kra pao": 100,
+     "Papaya salad (som tam)": 100
+    }
+   },
+   "rating": 9.5,
+   "spot": 9.5
   },
   {
    "id": "2026-11-30-sunset-shake",
@@ -2238,6 +2263,62 @@ window.JOURNAL = {
      "w": 1200,
      "h": 1600,
      "alt": "Frosty piña colada with a pineapple wedge held up against a cloudy sunset over the sea"
+    }
+   ],
+   "scores": {
+    "overall": 5.5
+   },
+   "description": "Mid but wonderful setting",
+   "rating": 5.5
+  },
+  {
+   "id": "2026-11-30-kodam-dinner",
+   "date": "2026-11-30",
+   "meal": "market",
+   "course": "dinner",
+   "spread": true,
+   "seq": 5,
+   "dish": "KoDam dinner",
+   "place": {
+    "name": "KoDam",
+    "area": "Krabi"
+   },
+   "region": "koh-lanta",
+   "items": [
+    {
+     "name": "Fried pork belly (moo sam chan tod)",
+     "photo": "photos/2026-11-30-fried-pork-belly.jpg"
+    },
+    {
+     "name": "Sour hot snapper soup (gaeng som pla kapong)",
+     "photo": "photos/2026-11-30-sour-snapper-soup.jpg"
+    },
+    {
+     "name": "Tom yum cocktail",
+     "photo": "photos/2026-11-30-tom-yum-cocktail.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-11-30-fried-pork-belly.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Fried pork belly cubes with crispy basil and garlic, two dipping sauces and an orchid"
+    },
+    {
+     "src": "photos/2026-11-30-sour-snapper-soup.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Bowl of sour orange curry soup with snapper and bamboo shoots"
+    },
+    {
+     "src": "photos/2026-11-30-tom-yum-cocktail.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Tom yum cocktail with lime, lemongrass and chili over ice, KoDam table number behind"
     }
    ]
   }
