@@ -1937,5 +1937,216 @@
         "alt": "Tom yum cocktail with lime, lemongrass and chili over ice, KoDam table number behind"
       }
     ]
+  },
+  {
+    "id": "2026-12-01-red-curry-fried-snapper",
+    "date": "2026-12-01",
+    "meal": "lunch",
+    "seq": 1,
+    "dish": "Red curry fried snapper (choo chee pla kapong)",
+    "place": {
+      "name": "Restaurant",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "photos": [
+      {
+        "src": "photos/2026-12-01-red-curry-fried-snapper.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Fried snapper under red curry coconut sauce with cauliflower, baby corn, carrot and long beans, salad on the side"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-roti-and-smoothie",
+    "date": "2026-12-01",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Banana Nutella roti + mango passion fruit smoothie",
+    "place": {
+      "name": "Street stalls",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Banana Nutella roti",
+        "photo": "photos/2026-12-01-banana-nutella-roti.jpg",
+        "tags": [
+          "dessert"
+        ]
+      },
+      {
+        "name": "Mango passion fruit smoothie",
+        "photo": "photos/2026-12-01-mango-passion-fruit-smoothie.jpg",
+        "tags": [
+          "drink"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-01-banana-nutella-roti.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Thai banana pancake cut into squares and covered in Nutella, on paper at the cart"
+      },
+      {
+        "src": "photos/2026-12-01-mango-passion-fruit-smoothie.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Mango passion fruit smoothie with seeds, outside a shop"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-tom-yum-goong",
+    "date": "2026-12-01",
+    "meal": "dinner",
+    "seq": 3,
+    "dish": "Tom yum goong",
+    "place": {
+      "name": "Restaurant",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "sides": {
+      "items": [
+        "Rice"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-01-tom-yum-goong.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Creamy tom yum goong with prawns, mushrooms and herbs, rice and tomato on the side"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-01-passion-fruit-ice-cream",
+    "date": "2026-12-01",
+    "meal": "market",
+    "course": "dessert",
+    "seq": 4,
+    "dish": "Passion fruit ice cream",
+    "place": {
+      "name": "On the beach",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Passion fruit ice cream",
+        "photo": "photos/2026-12-01-passion-fruit-ice-cream.jpg",
+        "tags": [
+          "dessert"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-01-passion-fruit-ice-cream.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Passion fruit ice cream with mint in a ribbed glass, held up on the beach at night"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-02-yogurt-chicken-soup",
+    "date": "2026-12-02",
+    "meal": "market",
+    "course": "breakfast",
+    "spread": true,
+    "seq": 1,
+    "dish": "Yogurt bowl + chicken soup",
+    "place": {
+      "name": "Breakfast",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Yogurt bowl",
+        "photo": "photos/2026-12-02-yogurt-chicken-soup.jpg"
+      },
+      {
+        "name": "Chicken soup",
+        "photo": "photos/2026-12-02-yogurt-chicken-soup.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-02-yogurt-chicken-soup.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Empty yogurt bowl beside a clear chicken soup with cabbage, egg tofu and a pork meatball"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-02-bao-and-porridge",
+    "date": "2026-12-02",
+    "meal": "market",
+    "course": "breakfast",
+    "spread": true,
+    "seq": 2,
+    "dish": "Pork bao + century egg pork porridge",
+    "place": {
+      "name": "Restaurant",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Pork bao buns (salapao)",
+        "photo": "photos/2026-12-02-pork-bao.jpg"
+      },
+      {
+        "name": "Century egg pork porridge (jok)",
+        "photo": "photos/2026-12-02-century-egg-porridge.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-02-pork-bao.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Steamed pork bao with a bite out of it, a second bun on the plate"
+      },
+      {
+        "src": "photos/2026-12-02-century-egg-porridge.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Rice porridge with century egg, pork meatballs, ginger, fried garlic and spring onion"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-02-lemon-thai-tea",
+    "date": "2026-12-02",
+    "meal": "drink",
+    "seq": 3,
+    "dish": "Lemon Thai tea",
+    "tags": [
+      "drink"
+    ],
+    "place": {
+      "name": "Coffee stand",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "photos": [
+      {
+        "src": "photos/2026-12-02-lemon-thai-tea.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Iced lemon tea in a takeaway cup and bag, held up by the road"
+      }
+    ]
   }
 ]
