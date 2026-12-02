@@ -2223,7 +2223,7 @@ window.JOURNAL = {
    "date": "2026-11-30",
    "meal": "drink",
    "seq": 4,
-   "dish": "Pineapple shake",
+   "dish": "Piña colada",
    "place": {
     "name": "Beach bar",
     "area": "Krabi"
@@ -2237,7 +2237,7 @@ window.JOURNAL = {
      "src": "photos/2026-11-30-sunset-shake.jpg",
      "w": 1200,
      "h": 1600,
-     "alt": "Frosty pineapple shake with a pineapple wedge held up against a cloudy sunset over the sea"
+     "alt": "Frosty piña colada with a pineapple wedge held up against a cloudy sunset over the sea"
     }
    ]
   }
