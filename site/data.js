@@ -2651,7 +2651,8 @@ window.JOURNAL = {
    },
    "drinks": [
     {
-     "name": "Passion fruit mojito"
+     "name": "Passion fruit mojito",
+     "rating": 9
     }
    ],
    "photos": [
@@ -2667,7 +2668,26 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Passion fruit mojito held up against the sunset on the beach"
     }
-   ]
+   ],
+   "ambiance": 10,
+   "description": "Wow this was way better then I thought it would be it was Thai spicy which actually wasn’t too bad! The chicken was tender juicy and had a great crunch texture to it. The curry sauce was flavorful and vibrant and really paired nicely with the chicken. It was a beach spot so I didn’t expect it to be so good but wow did it impress.",
+   "scores": {
+    "main": {
+     "flavour": 9.5,
+     "texture": 10,
+     "value": 8,
+     "presentation": 9
+    }
+   },
+   "price": {
+    "currency": "THB",
+    "main": 250,
+    "sides": {
+     "Passion fruit mojito": 120
+    }
+   },
+   "rating": 9.3,
+   "spot": 9.2
   },
   {
    "id": "2026-12-02-night-market",
@@ -2684,6 +2704,8 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Honey banana roti",
+     "note": "Tasty little Thai crep :) cheap and yummy",
+     "rating": 8,
      "photo": "photos/2026-12-02-honey-banana-roti.jpg",
      "tags": [
       "dessert"
@@ -2691,10 +2713,14 @@ window.JOURNAL = {
     },
     {
      "name": "Pomelo",
+     "note": "Wow this is like grapefruit but actually enjoyable to eat - citrusy, bright, juicy a little tart what a delight",
+     "rating": 8.9,
      "photo": "photos/2026-12-02-pomelo.jpg"
     },
     {
      "name": "Mango sticky rice",
+     "note": "Unripe mango and took a while and it was expensive for sticky rice",
+     "rating": 2.5,
      "photo": "photos/2026-12-02-mango-sticky-rice.jpg",
      "tags": [
       "dessert"
@@ -2720,7 +2746,17 @@ window.JOURNAL = {
      "h": 1200,
      "alt": "Sliced ripe mango with three scoops of sticky rice and coconut cream"
     }
-   ]
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Honey banana roti": 40,
+     "Mango sticky rice": 120,
+     "Pomelo": 50
+    }
+   },
+   "rating": 6.5,
+   "spot": 6.5
   },
   {
    "id": "2026-12-03-hotel-breakfast",
@@ -2738,14 +2774,19 @@ window.JOURNAL = {
    "items": [
     {
      "name": "Omelet",
+     "note": "It’s an omelet! It was satisfactory",
+     "rating": 6.4,
      "photo": "photos/2026-12-03-hotel-breakfast.jpg"
     },
     {
      "name": "Fruit bowl",
+     "note": "Fruit and yogurt as exciting as it sounds",
+     "rating": 6.3,
      "photo": "photos/2026-12-03-hotel-breakfast.jpg"
     },
     {
      "name": "Latte",
+     "rating": 5,
      "photo": "photos/2026-12-03-hotel-breakfast.jpg",
      "tags": [
       "drink"
@@ -2759,7 +2800,10 @@ window.JOURNAL = {
      "h": 1200,
      "alt": "Omelet, yogurt bowl topped with dragon fruit, pineapple and melon, a latte and orange juice"
     }
-   ]
+   ],
+   "ambiance": 8.6,
+   "rating": 6.1,
+   "spot": 6.1
   },
   {
    "id": "2026-12-03-yellow-curry-boat",
@@ -2771,7 +2815,25 @@ window.JOURNAL = {
     "name": "On the boat",
     "area": "Koh Lanta"
    },
-   "region": "koh-lanta"
+   "region": "koh-lanta",
+   "ambiance": 10,
+   "description": "Boat curry! It was solid we went scuba diving today so we got lunch on the boat! Was is the best thing I’ve had no but it was hearty flavorful and rejuvenating after being in the water a bunch of the day! Also scuba diving is so cool and fun",
+   "scores": {
+    "main": {
+     "flavour": 7.8,
+     "texture": 7.9,
+     "value": 7.5,
+     "presentation": 6.7
+    }
+   },
+   "dessert": {
+    "items": [
+     "Doughnuts"
+    ],
+    "rating": 6.8
+   },
+   "rating": 7.7,
+   "spot": 7.4
   }
  ]
 };
