@@ -2632,6 +2632,146 @@ window.JOURNAL = {
    },
    "description": "Thai milk tea is better",
    "rating": 6.4
+  },
+  {
+   "id": "2026-12-02-panang-fried-chicken",
+   "date": "2026-12-02",
+   "meal": "dinner",
+   "seq": 4,
+   "dish": "Crispy fried chicken panang curry",
+   "place": {
+    "name": "Beach restaurant",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "sides": {
+    "items": [
+     "Rice"
+    ]
+   },
+   "drinks": [
+    {
+     "name": "Passion fruit mojito"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-02-panang-fried-chicken.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Crispy fried chicken under panang curry with fried basil, chili and lime leaf, rice on the side"
+    },
+    {
+     "src": "photos/2026-12-02-passion-fruit-mojito.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Passion fruit mojito held up against the sunset on the beach"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-02-night-market",
+   "date": "2026-12-02",
+   "meal": "market",
+   "course": "snack",
+   "seq": 5,
+   "dish": "Night market walk",
+   "place": {
+    "name": "Night market",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "items": [
+    {
+     "name": "Honey banana roti",
+     "photo": "photos/2026-12-02-honey-banana-roti.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Pomelo",
+     "photo": "photos/2026-12-02-pomelo.jpg"
+    },
+    {
+     "name": "Mango sticky rice",
+     "photo": "photos/2026-12-02-mango-sticky-rice.jpg",
+     "tags": [
+      "dessert"
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-02-honey-banana-roti.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Thai banana pancake drizzled with honey, cut into squares on paper"
+    },
+    {
+     "src": "photos/2026-12-02-pomelo.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Peeled pink pomelo segments in a clear takeaway box"
+    },
+    {
+     "src": "photos/2026-12-02-mango-sticky-rice.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Sliced ripe mango with three scoops of sticky rice and coconut cream"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-hotel-breakfast",
+   "date": "2026-12-03",
+   "meal": "market",
+   "course": "breakfast",
+   "spread": true,
+   "seq": 1,
+   "dish": "Hotel breakfast",
+   "place": {
+    "name": "Hotel",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "items": [
+    {
+     "name": "Omelet",
+     "photo": "photos/2026-12-03-hotel-breakfast.jpg"
+    },
+    {
+     "name": "Fruit bowl",
+     "photo": "photos/2026-12-03-hotel-breakfast.jpg"
+    },
+    {
+     "name": "Latte",
+     "photo": "photos/2026-12-03-hotel-breakfast.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-03-hotel-breakfast.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Omelet, yogurt bowl topped with dragon fruit, pineapple and melon, a latte and orange juice"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-yellow-curry-boat",
+   "date": "2026-12-03",
+   "meal": "lunch",
+   "seq": 2,
+   "dish": "Yellow curry",
+   "place": {
+    "name": "On the boat",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta"
   }
  ]
 };
