@@ -2936,6 +2936,102 @@ window.JOURNAL = {
      "alt": "Spoonful of soft young coconut meat lifted from the shell"
     }
    ]
+  },
+  {
+   "id": "2026-12-04-blt",
+   "date": "2026-12-04",
+   "meal": "breakfast",
+   "seq": 1,
+   "dish": "BLT",
+   "place": {
+    "name": "Lanta Diver boat",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "price": {
+    "currency": "THB",
+    "note": "Included in the dive trip"
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-04-blt.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "BLT sandwich on white bread on the dive boat, Lanta Diver card behind"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-cashew-chicken",
+   "date": "2026-12-04",
+   "meal": "lunch",
+   "seq": 2,
+   "dish": "Chicken cashew stir fry (gai pad med mamuang)",
+   "place": {
+    "name": "Lanta Diver boat",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "sides": {
+    "items": [
+     "Rice"
+    ]
+   },
+   "price": {
+    "currency": "THB",
+    "note": "Included in the dive trip"
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-04-cashew-chicken.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Chicken stir-fried with cashews, dried chilies and onion over rice on the boat"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-passion-fruit-mojito",
+   "date": "2026-12-04",
+   "meal": "drink",
+   "seq": 3,
+   "dish": "Passion fruit mojito",
+   "tags": [
+    "drink"
+   ],
+   "place": {
+    "name": "Beach bar",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "photos": [
+    {
+     "src": "photos/2026-12-04-passion-fruit-mojito.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Mojito with crushed ice and mint on a white table by candlelight at the beach"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-04-spicy-fried-chicken-stir-fry",
+   "date": "2026-12-04",
+   "meal": "dinner",
+   "seq": 4,
+   "dish": "Spicy fried chicken stir fry",
+   "place": {
+    "name": "Restaurant",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "photos": [
+    {
+     "src": "photos/2026-12-04-spicy-fried-chicken-stir-fry.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Nearly finished plate of spicy chicken stir fry with green peppercorns, long beans and chili, an orchid on the side"
+    }
+   ]
   }
  ]
 };
