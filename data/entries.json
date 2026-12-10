@@ -2623,5 +2623,172 @@
         "alt": "Nearly finished plate of spicy chicken stir fry with green peppercorns, long beans and chili, an orchid on the side"
       }
     ]
+  },
+  {
+    "id": "2026-12-05-7-eleven-breakfast",
+    "date": "2026-12-05",
+    "meal": "market",
+    "course": "breakfast",
+    "seq": 1,
+    "dish": "7-Eleven breakfast",
+    "place": {
+      "name": "7-Eleven",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Spicy salmon onigiri",
+        "photo": "photos/2026-12-05-salmon-onigiri.jpg"
+      },
+      {
+        "name": "Pineapple pastry",
+        "photo": "photos/2026-12-05-pineapple-pastry.jpg"
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "sides": {
+        "Spicy salmon onigiri": 30,
+        "Pineapple pastry": 30
+      }
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-05-salmon-onigiri.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bitten spicy salmon onigiri held up over the sea at sunrise"
+      },
+      {
+        "src": "photos/2026-12-05-pineapple-pastry.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bitten pastry with a pineapple and green filling held up by the water"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-banana-leaf-snack",
+    "date": "2026-12-05",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Mystery banana leaf snack",
+    "place": {
+      "name": "Roadside shack stand",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Mystery banana leaf snack",
+        "note": "From a lady's roadside shack",
+        "photo": "photos/2026-12-05-banana-leaf-snack.jpg"
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "sides": {
+        "Mystery banana leaf snack": 5
+      }
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-05-banana-leaf-snack.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Sticky, translucent sweet unwrapped from a banana leaf, scooter behind"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-shrimp-pad-kra-pao",
+    "date": "2026-12-05",
+    "meal": "lunch",
+    "seq": 3,
+    "dish": "Shrimp pad kra pao",
+    "place": {
+      "name": "King Foo Bar",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "sides": {
+      "items": [
+        "Rice",
+        "Clear soup"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-05-shrimp-pad-kra-pao.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Shrimp stir-fried with holy basil and chili, rice, cucumber and tomato, a cup of clear soup on a beach table"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-snapper-and-prawns",
+    "date": "2026-12-05",
+    "meal": "market",
+    "course": "dinner",
+    "spread": true,
+    "seq": 4,
+    "dish": "Grilled snapper + jumbo tiger prawns",
+    "place": {
+      "name": "Restaurant",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "items": [
+      {
+        "name": "Whole Thai-style grilled snapper (pla kapong pao)",
+        "photo": "photos/2026-12-05-grilled-snapper.jpg"
+      },
+      {
+        "name": "Jumbo tiger prawns",
+        "photo": "photos/2026-12-05-tiger-prawns.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-05-grilled-snapper.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Whole salt-crusted grilled snapper with green seafood sauce, grilled vegetables and rice noodles behind"
+      },
+      {
+        "src": "photos/2026-12-05-tiger-prawns.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Two grilled jumbo tiger prawns split with garlic butter and spring onion, green seafood sauce"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-05-tom-yum-goong",
+    "date": "2026-12-05",
+    "meal": "dinner",
+    "seq": 5,
+    "dish": "Tom yum goong",
+    "place": {
+      "name": "Restaurant",
+      "area": "Koh Lanta"
+    },
+    "region": "koh-lanta",
+    "sides": {
+      "items": [
+        "Rice"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-05-tom-yum-goong.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Clear-ish spicy tom yum goong with prawns, tomatoes, mushrooms and herbs, rice and chili fish sauce on the side"
+      }
+    ]
   }
 ]
