@@ -3594,7 +3594,6 @@ window.JOURNAL = {
   {
    "id": "2026-12-07-post-fight-delivery",
    "date": "2026-12-07",
-   "time": "00:00",
    "meal": "market",
    "course": "snack",
    "seq": 7,
