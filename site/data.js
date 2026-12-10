@@ -3439,6 +3439,19 @@ window.JOURNAL = {
      "w": 1200,
      "h": 1600,
      "alt": "Dark spicy broth with clear noodles, sliced meat, a meatball and greens"
+    },
+    {
+     "src": "photos/2026-12-07-owlcha-lychee-soda.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Iced lychee soda in an Owlcha cup held up at the market"
+    }
+   ],
+   "drinks": [
+    {
+     "name": "Lychee soda",
+     "note": "From Owlcha",
+     "photo": "photos/2026-12-07-owlcha-lychee-soda.jpg"
     }
    ]
   },
