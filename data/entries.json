@@ -2790,5 +2790,114 @@
         "alt": "Clear-ish spicy tom yum goong with prawns, tomatoes, mushrooms and herbs, rice and chili fish sauce on the side"
       }
     ]
+  },
+  {
+    "id": "2026-12-06-krabi-airport-breakfast",
+    "date": "2026-12-06",
+    "meal": "market",
+    "course": "breakfast",
+    "seq": 1,
+    "dish": "Airport chicken fingers + cheese fries",
+    "place": {
+      "name": "Krabi Airport",
+      "area": "Krabi"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "Chicken fingers",
+        "photo": "photos/2026-12-06-airport-chicken-cheese-fries.jpg"
+      },
+      {
+        "name": "Cheese fries",
+        "photo": "photos/2026-12-06-airport-chicken-cheese-fries.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-06-airport-chicken-cheese-fries.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Sesame-glazed fried chicken and fries with cheese sauce in a takeaway box, a chicken tender with sauce beside it, at the gate"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-06-bbq-pork-bun",
+    "date": "2026-12-06",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "BBQ pork bun",
+    "place": {
+      "name": "Bangkok airport",
+      "area": "Bangkok"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "BBQ pork bun",
+        "photo": "photos/2026-12-06-bbq-pork-bun.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-06-bbq-pork-bun.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Steamed BBQ pork bun with a dab of chili sauce, held up at the airport"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-06-sushiro",
+    "date": "2026-12-06",
+    "meal": "market",
+    "course": "dinner",
+    "spread": true,
+    "seq": 3,
+    "dish": "Sushiro conveyor belt sushi",
+    "place": {
+      "name": "Sushiro",
+      "area": "Bangkok"
+    },
+    "region": "bangkok",
+    "items": [
+      {
+        "name": "Spicy fish gunkan",
+        "photo": "photos/2026-12-06-sushiro-spicy-gunkan.jpg"
+      },
+      {
+        "name": "Tuna and salmon nigiri",
+        "photo": "photos/2026-12-06-sushiro-tuna-salmon.jpg"
+      },
+      {
+        "name": "Chocolate mont blanc",
+        "photo": "photos/2026-12-06-sushiro-chocolate-mont-blanc.jpg",
+        "tags": [
+          "dessert"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-06-sushiro-spicy-gunkan.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Two gunkan topped with spicy chopped tuna and white fish on a red Sushiro plate"
+      },
+      {
+        "src": "photos/2026-12-06-sushiro-tuna-salmon.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Tuna and salmon nigiri on a red Sushiro plate"
+      },
+      {
+        "src": "photos/2026-12-06-sushiro-chocolate-mont-blanc.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Chocolate mont blanc cake dusted with cocoa on a square plate"
+      }
+    ]
   }
 ]
