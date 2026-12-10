@@ -3590,6 +3590,55 @@ window.JOURNAL = {
      "alt": "Cup of beer held up ringside at a Muay Thai fight at Rajadamnern Stadium"
     }
    ]
+  },
+  {
+   "id": "2026-12-07-post-fight-delivery",
+   "date": "2026-12-07",
+   "time": "00:00",
+   "meal": "market",
+   "course": "snack",
+   "seq": 7,
+   "dish": "Drunk post-fight delivery",
+   "description": "Grab delivery to the hotel after the fight.",
+   "place": {
+    "name": "Grab delivery to the hotel",
+    "area": "Khlong San, Bangkok"
+   },
+   "region": "bangkok",
+   "items": [
+    {
+     "name": "Gochujang BBQ fried chicken",
+     "note": "Choongman Chicken (Silom), with pickled radish",
+     "photo": "photos/2026-12-07-choongman-gochujang-chicken.jpg"
+    },
+    {
+     "name": "Flamed wagyu beef rice bowl",
+     "note": "Naab Neua (open 24 hours), Charoen Krung. 80 g wagyu, pickled wasabi, onsen egg",
+     "photo": "photos/2026-12-07-wagyu-rice-bowl.jpg"
+    }
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Gochujang BBQ fried chicken": 169,
+     "Flamed wagyu beef rice bowl": 344
+    },
+    "note": "฿610 with delivery fees and tip"
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-07-choongman-gochujang-chicken.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Box of gochujang-glazed Korean fried chicken from Choongman Chicken on the hotel bed"
+    },
+    {
+     "src": "photos/2026-12-07-wagyu-rice-bowl.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Takeaway bowl of thin-sliced flamed wagyu over rice with green wasabi relish"
+    }
+   ]
   }
  ]
 };
