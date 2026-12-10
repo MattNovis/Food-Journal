@@ -2834,6 +2834,108 @@ window.JOURNAL = {
    },
    "rating": 7.7,
    "spot": 7.4
+  },
+  {
+   "id": "2026-12-03-grilled-pork-jaew",
+   "date": "2026-12-03",
+   "meal": "dinner",
+   "seq": 3,
+   "dish": "Grilled pork with spicy dipping sauce (moo yang + jaew)",
+   "place": {
+    "name": "Restaurant",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "sides": {
+    "items": [
+     "Sticky rice"
+    ]
+   },
+   "drinks": [
+    {
+     "name": "Mai tai"
+    }
+   ],
+   "price": {
+    "currency": "THB",
+    "main": 200,
+    "sides": {
+     "Mai tai": 100
+    }
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-03-grilled-pork-jaew.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Sliced grilled pork with a dark chili dipping sauce, tomato and lettuce, sticky rice basket behind"
+    },
+    {
+     "src": "photos/2026-12-03-mai-tai.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Mai tai with lime and a yellow straw held up at a white table"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-03-second-dinner",
+   "date": "2026-12-03",
+   "meal": "market",
+   "course": "dinner",
+   "spread": true,
+   "seq": 4,
+   "dish": "Second dinner: som tam, satay + coconut",
+   "place": {
+    "name": "Restaurant",
+    "area": "Koh Lanta"
+   },
+   "region": "koh-lanta",
+   "items": [
+    {
+     "name": "Papaya salad (som tam)",
+     "photo": "photos/2026-12-03-som-tam-satay.jpg"
+    },
+    {
+     "name": "Chicken satay",
+     "photo": "photos/2026-12-03-som-tam-satay.jpg"
+    },
+    {
+     "name": "Fresh chilled coconut",
+     "photo": "photos/2026-12-03-fresh-coconut.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
+   "price": {
+    "currency": "THB",
+    "sides": {
+     "Papaya salad (som tam)": 100,
+     "Chicken satay": 100,
+     "Fresh chilled coconut": 80
+    }
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-03-som-tam-satay.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Papaya salad, four chicken satay skewers with peanut sauce and cucumber relish, and a fresh coconut"
+    },
+    {
+     "src": "photos/2026-12-03-fresh-coconut.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Chilled young coconut with a green straw on a saucer"
+    },
+    {
+     "src": "photos/2026-12-03-coconut-meat.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Spoonful of soft young coconut meat lifted from the shell"
+    }
+   ]
   }
  ]
 };
