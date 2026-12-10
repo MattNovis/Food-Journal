@@ -3446,5 +3446,221 @@
       "currency": "THB",
       "note": "Included in the fare"
     }
+  },
+  {
+    "id": "2026-12-09-oxbone-soup",
+    "date": "2026-12-09",
+    "meal": "breakfast",
+    "seq": 1,
+    "dish": "Ox bone beef soup (seolleongtang)",
+    "place": {
+      "name": "Soup restaurant",
+      "area": "Seoul"
+    },
+    "region": "transit",
+    "sides": {
+      "items": [
+        "Rice",
+        "Radish kimchi",
+        "Cabbage kimchi"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-09-oxbone-soup.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Milky ox bone soup with noodles and spring onion, radish kimchi, cabbage kimchi and a covered rice bowl"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-coffee-stop",
+    "date": "2026-12-09",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Coffee stop",
+    "place": {
+      "name": "Coffee shop",
+      "area": "Seoul"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "Cold foam Irish cream iced coffee",
+        "photo": "photos/2026-12-09-irish-cream-iced-coffee.jpg",
+        "tags": [
+          "drink"
+        ]
+      },
+      {
+        "name": "Cherry medium roast Americano",
+        "tags": [
+          "drink"
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-09-irish-cream-iced-coffee.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Iced coffee with a thick cold foam top in a glass on a wooden table"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-jujube-tea",
+    "date": "2026-12-09",
+    "meal": "drink",
+    "seq": 3,
+    "dish": "Jujube tea",
+    "tags": [
+      "drink"
+    ],
+    "place": {
+      "name": "Tea shop",
+      "area": "Seoul"
+    },
+    "region": "transit",
+    "photos": [
+      {
+        "src": "photos/2026-12-09-jujube-tea.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Mug of dark jujube tea with pine nuts, pistachios and a wrapped sweet on a wooden tray"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-kimchi-pork-bossam",
+    "date": "2026-12-09",
+    "meal": "market",
+    "course": "lunch",
+    "spread": true,
+    "seq": 4,
+    "dish": "Kimchi braised pork + pork belly (bossam)",
+    "description": "Came with banchan and multigrain rice.",
+    "place": {
+      "name": "Restaurant",
+      "area": "Seoul"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "Kimchi braised pork",
+        "photo": "photos/2026-12-09-kimchi-pork-bossam.jpg"
+      },
+      {
+        "name": "Pork belly (bossam)",
+        "photo": "photos/2026-12-09-kimchi-pork-bossam.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-09-kimchi-pork-bossam.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Kimchi braised pork, boiled pork belly with radish kimchi, garlic and chives, banchan and purple rice"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-korean-air-black-bean-beef",
+    "date": "2026-12-09",
+    "meal": "dinner",
+    "seq": 5,
+    "dish": "Korean Air black bean beef rice bowl",
+    "description": "First meal on the flight home.",
+    "place": {
+      "name": "Korean Air",
+      "area": "Seoul to Seattle"
+    },
+    "region": "transit",
+    "price": {
+      "currency": "USD",
+      "note": "Included in the fare"
+    },
+    "sides": {
+      "items": [
+        "Bread roll",
+        "Salad",
+        "Pineapple"
+      ]
+    },
+    "dessert": {
+      "items": [
+        "Cake"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-09-korean-air-black-bean-beef.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Korean Air tray: black bean beef, bread roll with butter, salad, pineapple, cake and coffee"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-korean-air-porridge",
+    "date": "2026-12-09",
+    "meal": "breakfast",
+    "seq": 6,
+    "dish": "Korean Air rice porridge with vegetables",
+    "description": "Second meal on the flight home.",
+    "place": {
+      "name": "Korean Air",
+      "area": "Seoul to Seattle"
+    },
+    "region": "transit",
+    "price": {
+      "currency": "USD",
+      "note": "Included in the fare"
+    },
+    "sides": {
+      "items": [
+        "Corn dog",
+        "Pickled radish",
+        "Fruit",
+        "Strawberry yogurt"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-09-korean-air-porridge.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Korean Air tray: vegetable rice porridge, pickled radish, apple and orange, yogurt and a boxed corn dog"
+      },
+      {
+        "src": "photos/2026-12-09-korean-air-corn-dog.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bitten corn dog held up on the plane"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-09-qdoba-chicken-bowl",
+    "date": "2026-12-09",
+    "meal": "lunch",
+    "seq": 7,
+    "dish": "Qdoba chicken bowl",
+    "description": "Final meal of the trip.",
+    "place": {
+      "name": "Qdoba",
+      "area": "Seattle airport"
+    },
+    "region": "transit",
+    "photos": [
+      {
+        "src": "photos/2026-12-09-qdoba-chicken-bowl.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Qdoba chicken bowl with guacamole, corn, pico, pickled onion and queso"
+      }
+    ]
   }
 ]
