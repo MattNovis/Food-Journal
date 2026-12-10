@@ -3308,6 +3308,275 @@ window.JOURNAL = {
      "alt": "Chocolate mont blanc cake dusted with cocoa on a square plate"
     }
    ]
+  },
+  {
+   "id": "2026-12-06-e-water",
+   "date": "2026-12-06",
+   "meal": "drink",
+   "seq": 4,
+   "dish": "E-Water grapefruit electrolyte drink",
+   "tags": [
+    "drink"
+   ],
+   "place": {
+    "name": "Hotel room",
+    "area": "Bangkok"
+   },
+   "region": "bangkok",
+   "price": {
+    "currency": "THB",
+    "main": 20
+   },
+   "photos": [
+    {
+     "src": "photos/2026-12-06-e-water.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Bottle of E-Water grapefruit electrolyte drink held up in the hotel room"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-hotel-breakfast",
+   "date": "2026-12-07",
+   "meal": "breakfast",
+   "seq": 1,
+   "dish": "Hotel breakfast buffet",
+   "place": {
+    "name": "Hotel",
+    "area": "Bangkok"
+   },
+   "region": "bangkok",
+   "photos": [
+    {
+     "src": "photos/2026-12-07-hotel-breakfast.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Buffet plate of rice, braised pork, bacon, two shumai and a passion fruit, orange juice beside it"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-bike-tour-snacks",
+   "date": "2026-12-07",
+   "meal": "market",
+   "course": "snack",
+   "seq": 2,
+   "dish": "Bike tour snacks",
+   "place": {
+    "name": "Bike tour",
+    "area": "Bangkok"
+   },
+   "region": "bangkok",
+   "items": [
+    {
+     "name": "Coconut pancakes",
+     "photo": "photos/2026-12-07-coconut-pancakes.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Coconut flatbread cake",
+     "photo": "photos/2026-12-07-coconut-flatbread.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Lychee",
+     "photo": "photos/2026-12-07-lychee.jpg"
+    },
+    {
+     "name": "Thai tea",
+     "photo": "photos/2026-12-07-thai-tea.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-07-coconut-pancakes.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Box of soft white coconut pancakes with a cup of syrupy brown sweets on top"
+    },
+    {
+     "src": "photos/2026-12-07-coconut-flatbread.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Crisp, thin coconut flatbread held up on a marble bench"
+    },
+    {
+     "src": "photos/2026-12-07-lychee.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Peeled lychee on a toothpick"
+    },
+    {
+     "src": "photos/2026-12-07-thai-tea.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Iced Thai tea in a sealed bubble tea cup"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-spicy-beef-noodles",
+   "date": "2026-12-07",
+   "meal": "lunch",
+   "seq": 3,
+   "dish": "Chinese spicy beef noodle soup",
+   "place": {
+    "name": "Market",
+    "area": "Bangkok"
+   },
+   "region": "bangkok",
+   "photos": [
+    {
+     "src": "photos/2026-12-07-spicy-beef-noodles.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Dark spicy broth with clear noodles, sliced meat, a meatball and greens"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-nara",
+   "date": "2026-12-07",
+   "meal": "market",
+   "course": "dinner",
+   "spread": true,
+   "seq": 4,
+   "dish": "Nara Thai Cuisine, ICONSIAM",
+   "description": "A previously Michelin-recognised Thai restaurant at ICONSIAM. We split a bunch of dishes.",
+   "place": {
+    "name": "Nara Thai Cuisine",
+    "area": "ICONSIAM, Bangkok"
+   },
+   "region": "bangkok",
+   "items": [
+    {
+     "name": "Shrimp chips and dip",
+     "photo": "photos/2026-12-07-nara-shrimp-chips.jpg",
+     "tags": [
+      "side"
+     ]
+    },
+    {
+     "name": "Fried pork belly",
+     "photo": "photos/2026-12-07-nara-pork-belly.jpg"
+    },
+    {
+     "name": "Thai steak",
+     "photo": "photos/2026-12-07-nara-steak-crab-rice.jpg"
+    },
+    {
+     "name": "Crab in yellow curry",
+     "photo": "photos/2026-12-07-nara-steak-crab-rice.jpg"
+    },
+    {
+     "name": "Chicken fried rice",
+     "photo": "photos/2026-12-07-nara-steak-crab-rice.jpg"
+    },
+    {
+     "name": "\"Best tom yum in Bangkok\"",
+     "photo": "photos/2026-12-07-nara-tom-yum.jpg"
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-07-nara-tom-yum.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Brass pot of tom yum with grilled river prawns, squid, pork, minced pork, noodles and a raw egg yolk"
+    },
+    {
+     "src": "photos/2026-12-07-nara-shrimp-chips.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Shrimp chips with a chili dip on Nara paper"
+    },
+    {
+     "src": "photos/2026-12-07-nara-pork-belly.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Fried pork belly on banana leaf with pandan and a toasted rice dipping sauce"
+    },
+    {
+     "src": "photos/2026-12-07-nara-steak-crab-rice.jpg",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Sliced Thai steak, crab in yellow curry, and chicken fried rice with a grilled prawn and cashews"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-beard-papas",
+   "date": "2026-12-07",
+   "meal": "market",
+   "course": "dessert",
+   "seq": 5,
+   "dish": "Beard Papa's cream puff + mocha",
+   "place": {
+    "name": "Beard Papa's",
+    "area": "ICONSIAM, Bangkok"
+   },
+   "region": "bangkok",
+   "items": [
+    {
+     "name": "Chocolate cream puff",
+     "photo": "photos/2026-12-07-beard-papa-cream-puff.jpg",
+     "tags": [
+      "dessert"
+     ]
+    },
+    {
+     "name": "Iced mocha",
+     "photo": "photos/2026-12-07-beard-papa-mocha.jpg",
+     "tags": [
+      "drink"
+     ]
+    }
+   ],
+   "photos": [
+    {
+     "src": "photos/2026-12-07-beard-papa-cream-puff.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Chocolate-dipped cream puff on Beard Papa's paper with an iced mocha"
+    },
+    {
+     "src": "photos/2026-12-07-beard-papa-mocha.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Iced mocha held up next to a Beard Papa's bag in the mall"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-07-singha-rajadamnern",
+   "date": "2026-12-07",
+   "meal": "drink",
+   "seq": 6,
+   "dish": "Singha beer",
+   "tags": [
+    "drink"
+   ],
+   "place": {
+    "name": "Rajadamnern Stadium",
+    "area": "Bangkok"
+   },
+   "region": "bangkok",
+   "photos": [
+    {
+     "src": "photos/2026-12-07-singha-rajadamnern.jpg",
+     "w": 1200,
+     "h": 1600,
+     "alt": "Cup of beer held up ringside at a Muay Thai fight at Rajadamnern Stadium"
+    }
+   ]
   }
  ]
 };
