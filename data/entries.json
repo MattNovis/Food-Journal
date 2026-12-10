@@ -3229,5 +3229,217 @@
         "alt": "Takeaway bowl of thin-sliced flamed wagyu over rice with green wasabi relish"
       }
     ]
+  },
+  {
+    "id": "2026-12-08-hotel-breakfast",
+    "date": "2026-12-08",
+    "meal": "breakfast",
+    "seq": 1,
+    "dish": "Hotel breakfast buffet",
+    "place": {
+      "name": "Hotel",
+      "area": "Bangkok"
+    },
+    "region": "bangkok",
+    "photos": [
+      {
+        "src": "photos/2026-12-08-hotel-breakfast.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Buffet plate of Thai sausage, salami, a steamed bun and a fried dumpling, a latte behind"
+      },
+      {
+        "src": "photos/2026-12-08-hotel-breakfast-2.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Watermelon, crispy bacon and yogurt with a cup of soup"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-lemongrass-chicken-croissant",
+    "date": "2026-12-08",
+    "meal": "market",
+    "course": "snack",
+    "seq": 2,
+    "dish": "Lemongrass chicken croissant",
+    "place": {
+      "name": "Bacha Coffee",
+      "area": "Bangkok"
+    },
+    "region": "bangkok",
+    "items": [
+      {
+        "name": "Lemongrass chicken croissant",
+        "photo": "photos/2026-12-08-lemongrass-chicken-croissant.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-08-lemongrass-chicken-croissant.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Croissant crusted in red and gold spice crumbs on paper, Bacha Coffee bag behind"
+      },
+      {
+        "src": "photos/2026-12-08-bacha-coffee-bag.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Bacha Coffee paper bag held up in front of the pastry case"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-red-bull-extra",
+    "date": "2026-12-08",
+    "meal": "drink",
+    "seq": 3,
+    "dish": "Thai Red Bull Extra",
+    "tags": [
+      "drink"
+    ],
+    "place": {
+      "name": "On the street",
+      "area": "Bangkok"
+    },
+    "region": "bangkok",
+    "photos": [
+      {
+        "src": "photos/2026-12-08-red-bull-extra.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Small silver can of Thai Red Bull Extra held up on the pavement"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-riverside-seafood-buffet",
+    "date": "2026-12-08",
+    "meal": "market",
+    "course": "dinner",
+    "spread": true,
+    "seq": 4,
+    "dish": "Riverside all-you-can-eat seafood buffet",
+    "description": "Super famous riverside all-you-can-eat seafood buffet.",
+    "place": {
+      "name": "Riverside seafood buffet",
+      "area": "Bangkok"
+    },
+    "region": "bangkok",
+    "items": [
+      {
+        "name": "Salmon and tuna sashimi",
+        "photo": "photos/2026-12-08-seafood-sashimi-oysters.jpg"
+      },
+      {
+        "name": "Oysters",
+        "photo": "photos/2026-12-08-seafood-salmon-oysters.jpg"
+      },
+      {
+        "name": "Soup dumpling",
+        "photo": "photos/2026-12-08-seafood-soup-dumpling.jpg"
+      },
+      {
+        "name": "Grilled blue crab",
+        "photo": "photos/2026-12-08-seafood-crab-prawn-grill.jpg"
+      },
+      {
+        "name": "Grilled prawn",
+        "photo": "photos/2026-12-08-seafood-crab-prawn-grill.jpg"
+      }
+    ],
+    "price": {
+      "currency": "THB",
+      "main": 600,
+      "note": "All you can eat"
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-08-seafood-crab-prawn-grill.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Blue crab and a prawn on the tabletop charcoal grill"
+      },
+      {
+        "src": "photos/2026-12-08-seafood-sashimi-oysters.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Salmon and tuna sashimi with two dressed oysters, wasabi and ginger"
+      },
+      {
+        "src": "photos/2026-12-08-seafood-soup-dumpling.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Single soup dumpling in a bamboo steamer"
+      },
+      {
+        "src": "photos/2026-12-08-seafood-crab-on-ice.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Live blue crab tied up in a bucket of ice"
+      },
+      {
+        "src": "photos/2026-12-08-seafood-salmon-oysters.jpg",
+        "w": 1600,
+        "h": 1200,
+        "alt": "More salmon sashimi and a plate of oysters next to crab shells"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-salted-salmon-onigiri",
+    "date": "2026-12-08",
+    "meal": "market",
+    "course": "snack",
+    "seq": 5,
+    "dish": "Salted salmon onigiri",
+    "place": {
+      "name": "Plane, Bangkok to Seoul",
+      "area": "Korean Air KE658"
+    },
+    "region": "transit",
+    "items": [
+      {
+        "name": "Salted salmon onigiri",
+        "note": "King Chef",
+        "photo": "photos/2026-12-08-salted-salmon-onigiri.jpg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "photos/2026-12-08-salted-salmon-onigiri.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "King Chef salted salmon onigiri held up at a plane seat"
+      }
+    ]
+  },
+  {
+    "id": "2026-12-08-korean-air-bibimbap",
+    "date": "2026-12-08",
+    "meal": "dinner",
+    "seq": 6,
+    "dish": "Korean Air bibimbap",
+    "place": {
+      "name": "Korean Air",
+      "area": "Bangkok to Seoul"
+    },
+    "region": "transit",
+    "sides": {
+      "items": [
+        "Rice",
+        "Soybean paste soup",
+        "Spicy pickled cucumber",
+        "Fruit"
+      ]
+    },
+    "photos": [
+      {
+        "src": "photos/2026-12-08-korean-air-bibimbap.jpg",
+        "w": 1200,
+        "h": 1600,
+        "alt": "Korean Air tray: bibimbap toppings, rice, gochujang tube, soybean paste soup, pickled cucumber and fruit"
+      }
+    ]
   }
 ]
