@@ -3828,7 +3828,7 @@ window.JOURNAL = {
    "date": "2026-12-08",
    "meal": "dinner",
    "seq": 6,
-   "dish": "Korean Air bibimbap",
+   "dish": "Korean Air beef bibimbap",
    "place": {
     "name": "Korean Air",
     "area": "Bangkok to Seoul"
@@ -3849,7 +3849,12 @@ window.JOURNAL = {
      "h": 1600,
      "alt": "Korean Air tray: bibimbap toppings, rice, gochujang tube, soybean paste soup, pickled cucumber and fruit"
     }
-   ]
+   ],
+   "description": "First Korean Air meal.",
+   "price": {
+    "currency": "THB",
+    "note": "Included in the fare"
+   }
   }
  ]
 };
